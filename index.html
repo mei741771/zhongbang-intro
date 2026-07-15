@@ -1,0 +1,2735 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>众邦康养 · 智慧银龄全生态</title>
+  <meta name="description" content="众邦康养——源于2003，2013年创立于浙江金华，医康养护智学助七位一体智慧康养全生态平台。" />
+  <style>
+    :root {
+      --bg-dark: #0b0f1a;
+      --bg-deep: #111827;
+      --bg-card: rgba(255, 255, 255, 0.055);
+      --bg-card-hover: rgba(255, 255, 255, 0.09);
+      --text-light: #faf7f2;
+      --text-muted: rgba(250, 247, 242, 0.68);
+      --text-dim: rgba(250, 247, 242, 0.45);
+      --accent-orange: #f97316;
+      --accent-amber: #f59e0b;
+      --accent-coral: #ef4444;
+      --accent-gold: #c9a24b;
+      --accent-teal: #1f6e66;
+      --accent-teal-light: #2a9d8f;
+      --gradient-warm: linear-gradient(135deg, #f97316 0%, #f59e0b 45%, #ef4444 100%);
+      --gradient-warm-horizontal: linear-gradient(90deg, #f97316, #f59e0b 50%, #ef4444);
+      --gradient-dark: linear-gradient(180deg, #0b0f1a 0%, #111827 60%, #0b0f1a 100%);
+      --shadow-soft: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+      --radius: 1.5rem;
+      --radius-sm: 0.75rem;
+      --font-base: 16px;
+      --font-scale: 1;
+      --transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Font-size zoom classes */
+    body.fs-1 { --font-scale: 1; }
+    body.fs-2 { --font-scale: 1.12; }
+    body.fs-3 { --font-scale: 1.25; }
+    body.fs-4 { --font-scale: 1.4; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: var(--font-base);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.8;
+      overflow-x: hidden;
+      font-size: calc(1rem * var(--font-scale));
+    }
+
+    body.editing [data-editable]:hover {
+      outline: 2px dashed var(--accent-amber);
+      outline-offset: 4px;
+      cursor: text;
+    }
+
+    body.editing [data-editable]:focus {
+      outline: 2px solid var(--accent-orange);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    /* Selection */
+    ::selection {
+      background: rgba(249, 115, 22, 0.35);
+      color: #fff;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-dark);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--accent-orange), var(--accent-coral));
+      border-radius: 4px;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 9999;
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      background: rgba(17, 24, 39, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      padding: 0.4rem 0.6rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .toolbar button {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-light);
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .toolbar button:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+    }
+
+    .toolbar button.active {
+      background: var(--gradient-warm);
+      color: #fff;
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    .toolbar .zoom-group {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      border-left: 1px solid rgba(255,255,255,0.08);
+      padding-left: 0.5rem;
+      margin-left: 0.25rem;
+    }
+
+    .toolbar .zoom-group button {
+      padding: 0.5rem 0.65rem;
+    }
+
+    /* Nav dots */
+    .nav-dots {
+      position: fixed;
+      right: 1.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .nav-dots a {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: block;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-dots a.active,
+    .nav-dots a:hover {
+      background: var(--accent-amber);
+      transform: scale(1.4);
+      box-shadow: 0 0 12px rgba(249, 115, 22, 0.5);
+    }
+
+    .nav-dots a::before {
+      content: attr(data-label);
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(17, 24, 39, 0.9);
+      color: var(--text-light);
+      padding: 0.3rem 0.6rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-dots a:hover::before {
+      opacity: 1;
+    }
+
+    /* Utility */
+    .container {
+      width: min(92%, 1280px);
+      margin: 0 auto;
+    }
+
+    .section {
+      position: relative;
+      padding: 6rem 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 0 0 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-title span {
+      background: var(--gradient-warm);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 0 3rem;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-amber);
+      margin-bottom: 0.75rem;
+      border-left: 3px solid var(--accent-orange);
+      padding-left: 0.75rem;
+    }
+
+    .warm-gradient-text {
+      background: var(--gradient-warm);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.8rem;
+      border-radius: 999px;
+      font-weight: 600;
+      text-decoration: none;
+      color: #fff;
+      background: var(--gradient-warm);
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 10px 25px rgba(249, 115, 22, 0.3);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 35px rgba(249, 115, 22, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: none;
+      color: var(--text-light);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+      box-shadow: none;
+    }
+
+    /* Reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-60px);
+      transition: opacity 0.9s, transform 0.9s;
+    }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(60px);
+      transition: opacity 0.9s, transform 0.9s;
+    }
+
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 0.8s, transform 0.8s;
+    }
+
+    .reveal-left.visible,
+    .reveal-right.visible,
+    .reveal-scale.visible {
+      opacity: 1;
+      transform: translate(0) scale(1);
+    }
+
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+    .delay-5 { transition-delay: 0.5s; }
+
+    /* Parallax bg elements */
+    .parallax-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .parallax-bg .glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+      will-change: transform;
+    }
+
+    .glow-1 {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(249, 115, 22, 0.5) 0%, transparent 70%);
+      top: -10%;
+      left: -10%;
+    }
+
+    .glow-2 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.45) 0%, transparent 70%);
+      bottom: 10%;
+      right: -10%;
+    }
+
+    .glow-3 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(31, 110, 102, 0.5) 0%, transparent 70%);
+      top: 40%;
+      left: 50%;
+    }
+
+    /* Grain overlay */
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9000;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    /* ===== 1. Cover ===== */
+    #cover {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      padding: 0;
+    }
+
+    #cover .cover-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    #cover .logo-wrap {
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 2rem;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255,255,255,0.1);
+      overflow: hidden;
+      padding: 1.5rem;
+    }
+
+    #cover .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    #cover h1 {
+      font-size: clamp(3rem, 9vw, 7rem);
+      font-weight: 900;
+      line-height: 1;
+      margin: 0 0 1rem;
+      letter-spacing: -0.03em;
+    }
+
+    #cover .slogan {
+      font-size: clamp(1.3rem, 3vw, 2.2rem);
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      color: var(--text-light);
+      margin-bottom: 1rem;
+    }
+
+    #cover .tagline {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto 2.5rem;
+    }
+
+    #cover .year-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 1.5rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 1rem;
+      color: var(--accent-amber);
+    }
+
+    #cover .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-dim);
+      font-size: 0.85rem;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+      40% { transform: translateX(-50%) translateY(-10px); }
+      60% { transform: translateX(-50%) translateY(-5px); }
+    }
+
+    /* ===== 2. TOC ===== */
+    #toc {
+      min-height: auto;
+      padding: 5rem 0;
+      background: var(--bg-deep);
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .toc-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius);
+      text-decoration: none;
+      color: var(--text-light);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .toc-item:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-4px);
+      border-color: rgba(249, 115, 22, 0.3);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .toc-num {
+      font-size: 1.6rem;
+      font-weight: 900;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 1rem;
+      background: var(--gradient-warm);
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .toc-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .toc-text small {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    /* ===== 3. Overview ===== */
+    #overview .intro-text {
+      font-size: clamp(1.15rem, 2vw, 1.4rem);
+      color: var(--text-muted);
+      line-height: 2;
+      max-width: 900px;
+    }
+
+    #overview .intro-text strong {
+      color: var(--text-light);
+      font-weight: 600;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1.25rem;
+      margin-top: 3.5rem;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .stat-card:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-6px);
+    }
+
+    .stat-number {
+      font-size: 2.6rem;
+      font-weight: 900;
+      background: var(--gradient-warm);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 0.6rem;
+    }
+
+    .stat-label {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ===== 4. History ===== */
+    #history {
+      background: var(--bg-dark);
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 0;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--gradient-warm-horizontal);
+      transform: translateX(-50%);
+      border-radius: 3px;
+    }
+
+    .timeline-item {
+      position: relative;
+      width: 50%;
+      padding: 1rem 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .timeline-item:nth-child(odd) {
+      left: 0;
+      text-align: right;
+    }
+
+    .timeline-item:nth-child(even) {
+      left: 50%;
+      text-align: left;
+    }
+
+    .timeline-item::after {
+      content: "";
+      position: absolute;
+      top: 1.6rem;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--bg-dark);
+      border: 3px solid var(--accent-amber);
+      z-index: 2;
+    }
+
+    .timeline-item:nth-child(odd)::after {
+      right: -8px;
+    }
+
+    .timeline-item:nth-child(even)::after {
+      left: -8px;
+    }
+
+    .timeline-year {
+      display: inline-block;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--accent-amber);
+      margin-bottom: 0.35rem;
+    }
+
+    .timeline-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text-light);
+    }
+
+    .timeline-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .timeline-img {
+      margin-top: 1rem;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .timeline-item:nth-child(odd) .timeline-img {
+      margin-left: auto;
+    }
+
+    .timeline-img img {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.6s;
+    }
+
+    .timeline-img:hover img {
+      transform: scale(1.05);
+    }
+
+    /* ===== 5. Layout ===== */
+    #layout {
+      background: var(--bg-deep);
+    }
+
+    .org-tree {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .org-root {
+      text-align: center;
+      padding: 1.5rem;
+      background: var(--gradient-warm);
+      border-radius: var(--radius);
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .org-branches {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .org-branch {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: var(--transition);
+    }
+
+    .org-branch:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(31, 110, 102, 0.5);
+      transform: translateY(-4px);
+    }
+
+    .org-branch h4 {
+      font-size: 1.1rem;
+      color: var(--accent-amber);
+      margin: 0 0 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .org-branch ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .org-branch li {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      padding: 0.35rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .org-branch li:last-child {
+      border-bottom: none;
+    }
+
+    .layout-map {
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .layout-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .layout-card h4 {
+      color: var(--accent-teal-light);
+      margin: 0 0 0.5rem;
+      font-size: 1.15rem;
+    }
+
+    .layout-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    /* ===== 6. Business ===== */
+    #business {
+      background: var(--bg-dark);
+    }
+
+    .positioning {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .positioning .big-characters {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .big-characters span {
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 900;
+      background: var(--gradient-warm);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      text-shadow: 0 0 40px rgba(249, 115, 22, 0.2);
+    }
+
+    .seven-pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      max-width: 900px;
+      margin: 0 auto 4rem;
+    }
+
+    .pillar-card {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 1.5rem;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius);
+      padding: 1.5rem 2rem;
+      transition: var(--transition);
+    }
+
+    .pillar-card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(249, 115, 22, 0.25);
+      transform: translateX(8px);
+    }
+
+    .pillar-icon {
+      font-size: 3.5rem;
+      font-weight: 900;
+      line-height: 1;
+      background: var(--gradient-warm);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-align: center;
+    }
+
+    .pillar-content h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.25rem;
+      color: var(--text-light);
+    }
+
+    .pillar-content p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+
+    .competitive-advantage {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .advantage-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .advantage-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--gradient-warm);
+    }
+
+    .advantage-card:hover {
+      transform: translateY(-6px);
+      background: var(--bg-card-hover);
+    }
+
+    .advantage-card .adv-icon {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--accent-amber);
+      margin-bottom: 1rem;
+    }
+
+    .advantage-card h3 {
+      font-size: 1.4rem;
+      margin: 0 0 1rem;
+    }
+
+    .advantage-card p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .barriers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .barrier-item {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .barrier-item:hover {
+      border-color: rgba(31, 110, 102, 0.5);
+    }
+
+    .barrier-item .barrier-num {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--accent-teal-light);
+    }
+
+    .barrier-item h4 {
+      margin: 0.5rem 0 0.25rem;
+      font-size: 1.1rem;
+    }
+
+    .barrier-item p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* ===== 7. Team ===== */
+    #team {
+      background: var(--bg-deep);
+    }
+
+    .leaders {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .leader-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      transition: var(--transition);
+    }
+
+    .leader-card:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-6px);
+    }
+
+    .leader-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--gradient-warm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #fff;
+      box-shadow: 0 10px 30px rgba(249, 115, 22, 0.3);
+    }
+
+    .leader-info h3 {
+      margin: 0 0 0.25rem;
+      font-size: 1.4rem;
+    }
+
+    .leader-info .role {
+      color: var(--accent-amber);
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .leader-info p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .team-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .team-photo {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+      position: relative;
+      aspect-ratio: 4 / 3;
+    }
+
+    .team-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s;
+    }
+
+    .team-photo:hover img {
+      transform: scale(1.06);
+    }
+
+    .team-photo .caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1rem;
+      background: linear-gradient(transparent, rgba(0,0,0,0.85));
+      color: var(--text-light);
+      font-size: 0.9rem;
+      transform: translateY(100%);
+      transition: transform 0.3s;
+    }
+
+    .team-photo:hover .caption {
+      transform: translateY(0);
+    }
+
+    /* ===== 8. Cases ===== */
+    #cases {
+      background: var(--bg-dark);
+    }
+
+    .case-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+      transition: var(--transition);
+    }
+
+    .case-card:hover {
+      background: var(--bg-card-hover);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .case-card:nth-child(even) {
+      direction: rtl;
+    }
+
+    .case-card:nth-child(even) > * {
+      direction: ltr;
+    }
+
+    .case-media {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+      aspect-ratio: 16 / 10;
+    }
+
+    .case-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s;
+    }
+
+    .case-card:hover .case-media img {
+      transform: scale(1.05);
+    }
+
+    .case-content h3 {
+      font-size: 1.8rem;
+      margin: 0 0 1rem;
+    }
+
+    .case-content p {
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin: 0 0 1.25rem;
+    }
+
+    .case-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .case-tag {
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(249, 115, 22, 0.12);
+      border: 1px solid rgba(249, 115, 22, 0.2);
+      color: var(--accent-amber);
+      font-size: 0.85rem;
+    }
+
+    /* ===== 9. Culture ===== */
+    #culture {
+      background: var(--bg-deep);
+    }
+
+    .culture-hero {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .culture-hero .values-word {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin: 1.5rem 0;
+    }
+
+    .values-word span {
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      font-weight: 900;
+      background: var(--gradient-warm);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .culture-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .culture-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: var(--transition);
+    }
+
+    .culture-card:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-6px);
+    }
+
+    .culture-card h3 {
+      font-size: 1.3rem;
+      margin: 0 0 0.75rem;
+      color: var(--accent-amber);
+    }
+
+    .culture-card p {
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.8;
+    }
+
+    .commitments {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .commitment {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      border-left: 4px solid var(--accent-teal);
+      transition: var(--transition);
+    }
+
+    .commitment:hover {
+      border-left-color: var(--accent-amber);
+    }
+
+    .commitment h4 {
+      margin: 0 0 0.5rem;
+      font-size: 1.05rem;
+    }
+
+    .commitment p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    /* ===== 10. Strategy ===== */
+    #strategy {
+      background: var(--bg-dark);
+    }
+
+    .policy-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 4rem;
+    }
+
+    .policy-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      transition: var(--transition);
+    }
+
+    .policy-card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(249, 115, 22, 0.25);
+    }
+
+    .policy-card h4 {
+      color: var(--accent-amber);
+      margin: 0 0 0.75rem;
+      font-size: 1.1rem;
+    }
+
+    .policy-card p {
+      color: var(--text-muted);
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .five-year {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 3rem;
+    }
+
+    .year-step {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius);
+      padding: 1.5rem 1rem;
+      text-align: center;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .year-step:hover {
+      transform: translateY(-6px);
+      background: var(--bg-card-hover);
+    }
+
+    .year-step::after {
+      content: "";
+      position: absolute;
+      top: 2.3rem;
+      right: -0.9rem;
+      width: 0.8rem;
+      height: 0.8rem;
+      border-top: 2px solid var(--accent-amber);
+      border-right: 2px solid var(--accent-amber);
+      transform: rotate(45deg);
+    }
+
+    .year-step:last-child::after {
+      display: none;
+    }
+
+    .year-step .year {
+      font-size: 1.6rem;
+      font-weight: 900;
+      background: var(--gradient-warm);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .year-step .phase {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .year-step p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .future-vision {
+      text-align: center;
+      padding: 3rem;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .future-vision h3 {
+      font-size: 2rem;
+      margin: 0 0 1rem;
+    }
+
+    .future-vision p {
+      color: var(--text-muted);
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    /* ===== 11. Partnership ===== */
+    #partnership {
+      background: var(--bg-deep);
+    }
+
+    .partner-types {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .partner-type {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: var(--transition);
+    }
+
+    .partner-type:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-6px);
+    }
+
+    .partner-type .badge {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: var(--gradient-warm);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .partner-type h3 {
+      font-size: 1.4rem;
+      margin: 0 0 1rem;
+    }
+
+    .partner-type p {
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin: 0 0 1rem;
+    }
+
+    .partner-type ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .partner-type li {
+      padding: 0.4rem 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .partner-type li:last-child {
+      border-bottom: none;
+    }
+
+    .eight-powers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .power-item {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: var(--transition);
+    }
+
+    .power-item:hover {
+      border-color: rgba(249, 115, 22, 0.25);
+      transform: translateY(-4px);
+    }
+
+    .power-item .num {
+      font-size: 1.8rem;
+      font-weight: 900;
+      background: var(--gradient-warm);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .power-item h4 {
+      margin: 0 0 0.4rem;
+      font-size: 1.05rem;
+    }
+
+    .power-item p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .direct-partner {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 2rem;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .direct-partner h3 {
+      margin: 0 0 1rem;
+      font-size: 1.4rem;
+    }
+
+    .direct-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .direct-item {
+      background: rgba(255,255,255,0.03);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+    }
+
+    .direct-item h4 {
+      color: var(--accent-amber);
+      margin: 0 0 0.4rem;
+      font-size: 1.05rem;
+    }
+
+    .direct-item p {
+      color: var(--text-muted);
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .direct-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .direct-contact .phone {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--accent-amber);
+    }
+
+    /* ===== 12. Contact ===== */
+    #contact {
+      background: var(--bg-dark);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .contact-info {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      transition: var(--transition);
+    }
+
+    .contact-item:hover {
+      background: var(--bg-card-hover);
+      transform: translateX(8px);
+    }
+
+    .contact-item .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--gradient-warm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item h4 {
+      margin: 0 0 0.2rem;
+      font-size: 1rem;
+    }
+
+    .contact-item p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .contact-visual {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+      aspect-ratio: 4 / 3;
+    }
+
+    .contact-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ===== 13. End ===== */
+    #end {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: var(--bg-deep);
+      padding: 0;
+    }
+
+    #end .end-logo {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 2rem;
+      background: #fff;
+      border-radius: 1.5rem;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+    }
+
+    #end .end-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    #end h2 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 900;
+      margin: 0 0 1rem;
+    }
+
+    #end p {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.8;
+    }
+
+    #end .back-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--accent-amber);
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    #end .back-top:hover {
+      color: #fff;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .section {
+        padding: 4rem 0;
+      }
+
+      .five-year {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .year-step:nth-child(3)::after,
+      .year-step:last-child::after {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .toolbar {
+        top: auto;
+        bottom: 1rem;
+        right: 0.5rem;
+        left: 0.5rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        border-radius: var(--radius);
+      }
+
+      .toolbar .zoom-group {
+        border-left: none;
+        padding-left: 0;
+      }
+
+      .nav-dots {
+        display: none;
+      }
+
+      .section {
+        padding: 4rem 0;
+        min-height: auto;
+      }
+
+      .timeline::before {
+        left: 24px;
+      }
+
+      .timeline-item,
+      .timeline-item:nth-child(odd),
+      .timeline-item:nth-child(even) {
+        width: 100%;
+        left: 0;
+        text-align: left;
+        padding-left: 58px;
+        padding-right: 0;
+      }
+
+      .timeline-item:nth-child(odd)::after,
+      .timeline-item:nth-child(even)::after {
+        left: 16px;
+        right: auto;
+      }
+
+      .timeline-item:nth-child(odd) .timeline-img {
+        margin-left: 0;
+      }
+
+      .pillar-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .case-card,
+      .case-card:nth-child(even) {
+        grid-template-columns: 1fr;
+        direction: ltr;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .five-year {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .year-step::after {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .five-year {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .leader-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+    }
+
+    /* Print */
+    @media print {
+      .toolbar, .nav-dots, .scroll-hint {
+        display: none !important;
+      }
+      .section {
+        min-height: auto;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="fs-1">
+  <div class="grain"></div>
+
+  <!-- Toolbar -->
+  <div class="toolbar" aria-label="页面工具">
+    <button id="editBtn" title="在线编辑">编辑</button>
+    <button id="fullscreenBtn" title="全屏">全屏</button>
+    <div class="zoom-group">
+      <button id="zoomOut" title="缩小字号">A−</button>
+      <button id="zoomReset" title="重置字号" class="active">A</button>
+      <button id="zoomIn" title="放大字号">A+</button>
+    </div>
+  </div>
+
+  <!-- Nav dots -->
+  <nav class="nav-dots" aria-label="章节导航">
+    <a href="#cover" data-label="封面" class="active"></a>
+    <a href="#toc" data-label="目录"></a>
+    <a href="#overview" data-label="企业概况"></a>
+    <a href="#history" data-label="发展历程"></a>
+    <a href="#layout" data-label="区位布局"></a>
+    <a href="#business" data-label="核心业务"></a>
+    <a href="#team" data-label="专业团队"></a>
+    <a href="#cases" data-label="标杆案例"></a>
+    <a href="#culture" data-label="企业文化"></a>
+    <a href="#strategy" data-label="战略规划"></a>
+    <a href="#partnership" data-label="招商合作"></a>
+    <a href="#contact" data-label="联系方式"></a>
+    <a href="#end" data-label="封底"></a>
+  </nav>
+
+  <!-- 1. Cover -->
+  <section id="cover" class="section">
+    <div class="parallax-bg">
+      <div class="glow glow-1"></div>
+      <div class="glow glow-2"></div>
+      <div class="glow glow-3"></div>
+    </div>
+    <div class="cover-content container">
+      <div class="logo-wrap reveal-scale">
+        <img src="assets/logo.png" alt="众邦康养 Logo" />
+      </div>
+      <h1 class="reveal" data-editable>众邦康养</h1>
+      <p class="slogan reveal delay-1" data-editable>智守万家 · 银龄守护</p>
+      <p class="tagline reveal delay-2" data-editable>
+        源于 2003，2013 年创立于浙江金华<br />
+        以二级康复医院为医疗底座、自研智慧养老 SaaS 为数字引擎<br />
+        医 · 康 · 养 · 护 · 智 · 学 · 助 七位一体智慧康养全生态平台
+      </p>
+      <div class="year-badge reveal delay-3" data-editable>
+        <span>2026</span>
+        <span>市场化元年 · 悦年优护全国开放</span>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>向下滚动</span>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
+    </div>
+  </section>
+
+  <!-- 2. TOC -->
+  <section id="toc" class="section">
+    <div class="container">
+      <p class="section-label reveal">CONTENTS</p>
+      <h2 class="section-title reveal">目录</h2>
+      <p class="section-subtitle reveal delay-1">十三篇章，一览众邦二十三年康养远征与市场化新篇。</p>
+      <div class="toc-grid">
+        <a class="toc-item reveal delay-1" href="#overview">
+          <span class="toc-num">01</span>
+          <span class="toc-text">企业概况 <small>我们是谁</small></span>
+        </a>
+        <a class="toc-item reveal delay-2" href="#history">
+          <span class="toc-num">02</span>
+          <span class="toc-text">发展历程 <small>二十三年四跃迁</small></span>
+        </a>
+        <a class="toc-item reveal delay-3" href="#layout">
+          <span class="toc-num">03</span>
+          <span class="toc-text">区位布局 <small>公司架构全览</small></span>
+        </a>
+        <a class="toc-item reveal delay-4" href="#business">
+          <span class="toc-num">04</span>
+          <span class="toc-text">核心业务 <small>七位一体与壁垒</small></span>
+        </a>
+        <a class="toc-item reveal delay-1" href="#team">
+          <span class="toc-num">05</span>
+          <span class="toc-text">专业团队 <small>人才即壁垒</small></span>
+        </a>
+        <a class="toc-item reveal delay-2" href="#cases">
+          <span class="toc-num">06</span>
+          <span class="toc-text">标杆案例 <small>东湄 · 积道山</small></span>
+        </a>
+        <a class="toc-item reveal delay-3" href="#culture">
+          <span class="toc-num">07</span>
+          <span class="toc-text">企业文化 <small>敬正业善行</small></span>
+        </a>
+        <a class="toc-item reveal delay-4" href="#strategy">
+          <span class="toc-num">08</span>
+          <span class="toc-text">战略规划 <small>2026—2030</small></span>
+        </a>
+        <a class="toc-item reveal delay-1" href="#partnership">
+          <span class="toc-num">09</span>
+          <span class="toc-text">招商合作 <small>两类合伙人</small></span>
+        </a>
+        <a class="toc-item reveal delay-2" href="#contact">
+          <span class="toc-num">10</span>
+          <span class="toc-text">联系方式 <small>携手众邦</small></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Overview -->
+  <section id="overview" class="section">
+    <div class="parallax-bg">
+      <div class="glow glow-1" style="top: 20%; right: -15%; left: auto;"></div>
+      <div class="glow glow-3" style="top: 60%; left: -10%;"></div>
+    </div>
+    <div class="container" style="position: relative; z-index: 1;">
+      <p class="section-label reveal">ABOUT ZHONGBANG</p>
+      <h2 class="section-title reveal">企业概况 <span>· 我们是谁</span></h2>
+      <div class="intro-text reveal delay-1" data-editable>
+        <p>
+          众邦康养集团源于 <strong>2003 年</strong>、2013 年创立于浙江金华，是一家以二级康复医院为医疗底座、以自研智慧养老 SaaS 平台为数字引擎的<strong>“医、康、养、护、智、学、助”七位一体</strong>智慧康养全生态平台。
+        </p>
+        <p>
+          深耕康养二十三年，专业化运营十三载，众邦从一张康复床位起步，成长为拥有 <strong>30 余家</strong>分支机构、<strong>2000 余张</strong>管理床位、<strong>800 余名</strong>专业团队（医疗护理 600+）、累计服务超 <strong>3 万个</strong>家庭的区域康养龙头。
+        </p>
+        <p>
+          秉承<strong>“用温度点亮人生每一程”</strong>的企业使命，众邦以<strong>“打造智慧银龄全生态”</strong>为愿景，践行<strong>“智守万家·银龄守护”</strong>的品牌承诺。2026 年，众邦迈入市场化元年，消费主品牌“悦年优护”面向全国开放加盟，立足浙江、走出长三角、布局全国，让每一位长者都被善待、有尊严、有所乐。
+        </p>
+      </div>
+      <div class="stats-grid" data-editable>
+        <div class="stat-card reveal delay-1">
+          <div class="stat-number" data-target="23">0</div>
+          <div class="stat-label">深耕康养年</div>
+        </div>
+        <div class="stat-card reveal delay-2">
+          <div class="stat-number" data-target="30">0</div>
+          <div class="stat-label">分支机构 30+</div>
+        </div>
+        <div class="stat-card reveal delay-3">
+          <div class="stat-number" data-target="2000">0</div>
+          <div class="stat-label">管理床位 2000+</div>
+        </div>
+        <div class="stat-card reveal delay-4">
+          <div class="stat-number" data-target="800">0</div>
+          <div class="stat-label">专业团队 800+</div>
+        </div>
+        <div class="stat-card reveal delay-1">
+          <div class="stat-number" data-target="30000">0</div>
+          <div class="stat-label">累计服务家庭</div>
+        </div>
+        <div class="stat-card reveal delay-2">
+          <div class="stat-number" data-target="95">0</div>
+          <div class="stat-label">护理员持证率 %</div>
+        </div>
+        <div class="stat-card reveal delay-3">
+          <div class="stat-number" data-target="95">0</div>
+          <div class="stat-label">连续三年入住率 %</div>
+        </div>
+        <div class="stat-card reveal delay-4">
+          <div class="stat-number" data-target="50">0</div>
+          <div class="stat-label">省市级荣誉 50+</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. History -->
+  <section id="history" class="section">
+    <div class="container">
+      <p class="section-label reveal">HISTORY</p>
+      <h2 class="section-title reveal">发展历程 <span>· 二十三年四跃迁</span></h2>
+      <p class="section-subtitle reveal delay-1">从一张康复床位到智慧康养全生态，每一步都回应时代之需。</p>
+      <div class="timeline" data-editable>
+        <div class="timeline-item reveal">
+          <span class="timeline-year">2003</span>
+          <h4 class="timeline-title">品牌启航 · 入局康养</h4>
+          <p class="timeline-desc">创始人杨树清入局医疗康养赛道，在浙江金华开启探索。</p>
+        </div>
+        <div class="timeline-item reveal delay-1">
+          <span class="timeline-year">2009</span>
+          <h4 class="timeline-title">企业筑基</h4>
+          <p class="timeline-desc">上海众邦医院投资管理公司成立，医疗+康养双轨布局。</p>
+        </div>
+        <div class="timeline-item reveal delay-2">
+          <span class="timeline-year">2013</span>
+          <h4 class="timeline-title">医疗底座</h4>
+          <p class="timeline-desc">筹建金华首家二级专科康复医院——众康康复医院，100 余张床位，奠定医养结合根基。</p>
+          <div class="timeline-img"><img src="assets/facility.jpg" alt="康养楼" /></div>
+        </div>
+        <div class="timeline-item reveal delay-1">
+          <span class="timeline-year">2015</span>
+          <h4 class="timeline-title">医养并行</h4>
+          <p class="timeline-desc">众康医院正式运营；同址设立金华市婺城区众邦老年保健怡养院，医养结合落地。</p>
+        </div>
+        <div class="timeline-item reveal delay-2">
+          <span class="timeline-year">2016</span>
+          <h4 class="timeline-title">省级标杆</h4>
+          <p class="timeline-desc">获评“浙江省知名民办养老机构”（浙江省民政厅），确立区域公信力。</p>
+        </div>
+        <div class="timeline-item reveal delay-1">
+          <span class="timeline-year">2017</span>
+          <h4 class="timeline-title">公建民营首标</h4>
+          <p class="timeline-desc">承接金东区多湖敬老院，金华首个公建民营养老项目，验证市场化力量承接公共服务。</p>
+        </div>
+        <div class="timeline-item reveal delay-2">
+          <span class="timeline-year">2018</span>
+          <h4 class="timeline-title">双标杆落地</h4>
+          <p class="timeline-desc">成立金东悦年怡养护理院；承接运营城东街道首家浙江省标准街道示范型居家养老服务中心。</p>
+        </div>
+        <div class="timeline-item reveal delay-1">
+          <span class="timeline-year">2019</span>
+          <h4 class="timeline-title">15 分钟圈成型</h4>
+          <p class="timeline-desc">运营 17 家省级标准示范型居家养老服务中心，15 分钟养老服务圈初步成型。</p>
+          <div class="timeline-img"><img src="assets/center.jpg" alt="居家养老服务中心" /></div>
+        </div>
+        <div class="timeline-item reveal delay-2">
+          <span class="timeline-year">2021</span>
+          <h4 class="timeline-title">多点落地 + 政企协同</h4>
+          <p class="timeline-desc">落地东阳千祥养老服务中心、武义悦年护理院；与国企合资成立金开养老产业开发有限公司；承接 96120 非急救转运。</p>
+        </div>
+        <div class="timeline-item reveal delay-1">
+          <span class="timeline-year">2022</span>
+          <h4 class="timeline-title">体系成型</h4>
+          <p class="timeline-desc">累计运营机构三十余家、超千张床位、超千人员工；自研智慧养老数字化平台上线。</p>
+        </div>
+        <div class="timeline-item reveal delay-2">
+          <span class="timeline-year">2023</span>
+          <h4 class="timeline-title">数字标杆</h4>
+          <p class="timeline-desc">建成金华市首家智慧居家养老展示中心，智能穿戴、适老化样板间、远程监护三大场景落地。</p>
+        </div>
+        <div class="timeline-item reveal delay-1">
+          <span class="timeline-year">2024</span>
+          <h4 class="timeline-title">场景创新</h4>
+          <p class="timeline-desc">创立乐悠年老年大学，首年学员 1500+；打造浙江省首家社区嵌入式为老服务综合体。</p>
+          <div class="timeline-img"><img src="assets/culture.jpg" alt="银龄文化活动" /></div>
+        </div>
+        <div class="timeline-item reveal delay-2">
+          <span class="timeline-year">2025</span>
+          <h4 class="timeline-title">高阶迭代</h4>
+          <p class="timeline-desc">运营金华首家综合性老年服务中心、首家“院院联动”医养结合院区金开苏孟康养中心；投资上亿级积道山康养项目（240 亩）。</p>
+          <div class="timeline-img"><img src="assets/event.jpg" alt="老年活动中心启用" /></div>
+        </div>
+        <div class="timeline-item reveal delay-1">
+          <span class="timeline-year">2026</span>
+          <h4 class="timeline-title">市场化元年</h4>
+          <p class="timeline-desc">967360 线上便民服务平台 + 悦年优护小程序上线；孵化“悦年优护”子品牌，全国招商/加盟开放，走出浙江。</p>
+          <div class="timeline-img"><img src="assets/community.jpg" alt="众邦社区服务" /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Layout -->
+  <section id="layout" class="section">
+    <div class="container">
+      <p class="section-label reveal">LAYOUT</p>
+      <h2 class="section-title reveal">区位布局 <span>· 公司架构全览</span></h2>
+      <p class="section-subtitle reveal delay-1">总部金华，以长三角为核心，构建“机构—社区—居家”三级联动服务网络。</p>
+      <div class="org-tree" data-editable>
+        <div class="org-root reveal">金华市众邦养老服务有限公司（众邦康养集团）</div>
+        <div class="org-branches">
+          <div class="org-branch reveal delay-1">
+            <h4>🏥 医疗底座</h4>
+            <ul>
+              <li>众康康复医院</li>
+              <li>金东悦年怡养护理院</li>
+              <li>武义悦年护理院（王宅/新宅院区）</li>
+              <li>婺城区众邦老年保健怡养院</li>
+            </ul>
+          </div>
+          <div class="org-branch reveal delay-2">
+            <h4>🏠 养老机构</h4>
+            <ul>
+              <li>金开苏孟康养中心</li>
+              <li>金东区多湖敬老院</li>
+              <li>东阳市众邦千祥养老服务中心</li>
+              <li>金开养老产业开发有限公司（高放路项目）</li>
+            </ul>
+          </div>
+          <div class="org-branch reveal delay-3">
+            <h4>🏘️ 社区居家</h4>
+            <ul>
+              <li>金东区多湖街道居家养老服务中心</li>
+              <li>城东街道社区居家养老服务中心</li>
+              <li>众邦东湄社区嵌入式综合为老服务中心</li>
+              <li>25 家居家养老服务中心网络</li>
+            </ul>
+          </div>
+          <div class="org-branch reveal delay-4">
+            <h4>🌐 智慧 & 生态</h4>
+            <ul>
+              <li>悦年优护智慧养老 SaaS 平台</li>
+              <li>967360 线上便民服务平台</li>
+              <li>96120 非急救转运</li>
+              <li>积道山康养旅居小镇</li>
+              <li>乐悠年老年大学</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="layout-map" data-editable>
+        <div class="layout-card reveal delay-1">
+          <h4>总部</h4>
+          <p>浙江省金华市金东区东湄社区 / 金潭路 49 号众邦东湄康养中心 3 楼</p>
+        </div>
+        <div class="layout-card reveal delay-2">
+          <h4>核心圈层</h4>
+          <p>以长三角为核心，呼应国家“9073”养老格局：90%居家、7%社区、3%机构。</p>
+        </div>
+        <div class="layout-card reveal delay-3">
+          <h4>2026 模型店</h4>
+          <p>杭州（省会高端）· 宁波（沿海活力）· 金华周边（根据地下沉）</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Business -->
+  <section id="business" class="section">
+    <div class="parallax-bg">
+      <div class="glow glow-2" style="top: 10%; right: -20%;"></div>
+      <div class="glow glow-3" style="bottom: 20%; left: -15%; top: auto;"></div>
+    </div>
+    <div class="container" style="position: relative; z-index: 1;">
+      <p class="section-label reveal">CORE BUSINESS</p>
+      <h2 class="section-title reveal">核心业务 <span>· 七位一体全生态</span></h2>
+
+      <div class="positioning reveal delay-1" data-editable>
+        <div class="big-characters">
+          <span>智</span>
+          <span>·</span>
+          <span>康</span>
+          <span>养</span>
+          <span>全</span>
+          <span>生</span>
+          <span>态</span>
+        </div>
+        <p class="section-subtitle" style="margin: 0 auto;">智慧是引擎，康养是底盘，全是连接，生态是涌现。</p>
+      </div>
+
+      <div class="seven-pillars" data-editable>
+        <div class="pillar-card reveal">
+          <div class="pillar-icon">医</div>
+          <div class="pillar-content">
+            <h3>医疗救治 · 众康康复医院</h3>
+            <p>金华首家二级专科康复医院，设老年病科、康复医学科、内科、外科等，对内为旗下机构提供门诊、住院、体检、慢病管控与绿色通道，对外普惠社区。</p>
+          </div>
+        </div>
+        <div class="pillar-card reveal delay-1">
+          <div class="pillar-icon">康</div>
+          <div class="pillar-content">
+            <h3>康复调理 · 标准化医养结合机构</h3>
+            <p>4 家标准化医养结合康养机构，承接术后康复、慢病长期养护、失能失智照护、高龄卧床托养，院内诊疗到康复护理无缝衔接。</p>
+          </div>
+        </div>
+        <div class="pillar-card reveal delay-2">
+          <div class="pillar-icon">养</div>
+          <div class="pillar-content">
+            <h3>居家养老 · 15 分钟养老圈</h3>
+            <p>25 家居家养老服务中心，上门助餐、助浴、保洁、慢病康复、巡访关爱、日托，搭建城区 15 分钟便捷居家养老服务圈。</p>
+          </div>
+        </div>
+        <div class="pillar-card reveal delay-3">
+          <div class="pillar-icon">护</div>
+          <div class="pillar-content">
+            <h3>贴心照护 · 五级照护体系</h3>
+            <p>600+ 持证护理团队，持证率 95%，覆盖自理、半失能、失能失智、术后康复、慢病高龄五级照护方案，好照护是“懂得”。</p>
+          </div>
+        </div>
+        <div class="pillar-card reveal delay-4">
+          <div class="pillar-icon">智</div>
+          <div class="pillar-content">
+            <h3>智慧云伴 · 悦年优护 SaaS</h3>
+            <p>自研智慧养老 SaaS 平台 + AI 多智能体，打通老人、家属、护理员、医院、管理端，从被动响应走向主动守护。</p>
+          </div>
+        </div>
+        <div class="pillar-card reveal delay-5">
+          <div class="pillar-icon">学</div>
+          <div class="pillar-content">
+            <h3>银龄学堂 · 乐悠年老年大学</h3>
+            <p>“教、学、研、游”四位一体终身学习体系，首年学员 1500+，将婺剧、民俗、中医养生、文旅研学融入课程。</p>
+          </div>
+        </div>
+        <div class="pillar-card reveal delay-1">
+          <div class="pillar-icon">助</div>
+          <div class="pillar-content">
+            <h3>老有所安 · 六助 + 出行</h3>
+            <p>六助一体（助餐、助浴、助洁、助行、助医、助急）+ 96120 非急救转运 + 967360 康养助行，24 小时应急响应。</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="section-label reveal" style="margin-top: 5rem;">COMPETITIVE ADVANTAGE</p>
+      <h2 class="section-title reveal" style="font-size: clamp(1.8rem, 4vw, 3rem);">核心竞争优势</h2>
+      <p class="section-subtitle reveal delay-1">三重不可替代性 + 人才与成本渠道壁垒，构筑智慧康养全生态护城河。</p>
+
+      <div class="competitive-advantage" data-editable>
+        <div class="advantage-card reveal">
+          <div class="adv-icon">医</div>
+          <h3>不可复制 · 医疗底座</h3>
+          <p>自持二级专科康复医院 + 悦年护理院 + 7 家养老机构 + 25 家居家中心。医疗牌照不是谁都能拿，99% 养老品牌无法复制的硬壁垒。</p>
+        </div>
+        <div class="advantage-card reveal delay-1">
+          <div class="adv-icon">智</div>
+          <h3>技术壁垒 · 数据闭环</h3>
+          <p>自研悦年优护 SaaS + AI 智能体，打通老人·家属·护理员全链路，每一行代码都在自己机构里跑出来，从被动响应到主动守护。</p>
+        </div>
+        <div class="advantage-card reveal delay-2">
+          <div class="adv-icon">态</div>
+          <h3>生态壁垒 · 自生协同</h3>
+          <p>七位一体不是加法、是乘法。自营机构输出标准、加盟商扩大覆盖、患者沉淀数据、医院反哺能力，提供生命全周期解决方案。</p>
+        </div>
+      </div>
+
+      <div class="barriers-grid" data-editable>
+        <div class="barrier-item reveal">
+          <div class="barrier-num">人才</div>
+          <h4>人才壁垒</h4>
+          <p>600+ 持证护理团队，金华持证率第一；养元商学院；梁童技能大师工作室（浙江工匠/八婺金匠）。</p>
+        </div>
+        <div class="barrier-item reveal delay-1">
+          <div class="barrier-num">30%</div>
+          <h4>成本壁垒</h4>
+          <p>规模集采降低约 30% 成本，供应链效率领先行业。</p>
+        </div>
+        <div class="barrier-item reveal delay-2">
+          <div class="barrier-num">渠道</div>
+          <h4>渠道壁垒</h4>
+          <p>长护险、爱心卡、居家养老均为政府中标项目，稳定现金流与政策资源。</p>
+        </div>
+        <div class="barrier-item reveal delay-3">
+          <div class="barrier-num">心智</div>
+          <h4>差异化心智</h4>
+          <p>“智慧康养全生态”心智空白赛道，区别于单点养老品牌。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Team -->
+  <section id="team" class="section">
+    <div class="container">
+      <p class="section-label reveal">TEAM</p>
+      <h2 class="section-title reveal">专业团队 <span>· 人才即壁垒</span></h2>
+      <p class="section-subtitle reveal delay-1">以敬畏之心筑团队，以专业之能护长者。</p>
+
+      <div class="leaders" data-editable>
+        <div class="leader-card reveal">
+          <div class="leader-avatar">杨</div>
+          <div class="leader-info">
+            <h3>杨树清</h3>
+            <span class="role">创始人 / 董事长</span>
+            <p>二十三年前入局康养赛道，2013 年在金华创办首家二级康复医院。从一张床位到智慧康养全生态，始终坚信“养老不是等天黑，是把灯点亮”。他以医疗人的严谨与温度，带领众邦从金华走向长三角。</p>
+          </div>
+        </div>
+        <div class="leader-card reveal delay-1">
+          <div class="leader-avatar">刘</div>
+          <div class="leader-info">
+            <h3>刘光辉</h3>
+            <span class="role">总经理</span>
+            <p>深耕康养产业运营与标准化体系建设，主导众邦市场化转型与加盟体系落地。以“先验证、再复制、双方赋能”的理念，推动直营合伙人与城市合伙人机制全国拓展，让众邦的标准与服务在更多城市扎根。</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="section-label reveal delay-2" style="margin-top: 3rem;">TEAM SPIRIT</p>
+      <h3 class="reveal delay-2" style="font-size: 1.6rem; margin-bottom: 1.5rem;">专业团队风采一览</h3>
+      <div class="team-gallery">
+        <div class="team-photo reveal delay-1">
+          <img src="assets/team.jpg" alt="护理团队" />
+          <div class="caption">众康康复医院护理团队</div>
+        </div>
+        <div class="team-photo reveal delay-2">
+          <img src="assets/community.jpg" alt="社区服务" />
+          <div class="caption">社区居家养老服务现场</div>
+        </div>
+        <div class="team-photo reveal delay-3">
+          <img src="assets/transport.jpg" alt="非急救转运" />
+          <div class="caption">96120 / 967360 康养助行服务</div>
+        </div>
+        <div class="team-photo reveal delay-4">
+          <img src="assets/culture.jpg" alt="银龄文化活动" />
+          <div class="caption">银龄学堂文化展演</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Cases -->
+  <section id="cases" class="section">
+    <div class="container">
+      <p class="section-label reveal">CASES</p>
+      <h2 class="section-title reveal">标杆案例 <span>· 看见标准</span></h2>
+
+      <div class="case-card reveal" data-editable>
+        <div class="case-media">
+          <img src="assets/bedroom.jpeg" alt="东湄康养中心" />
+        </div>
+        <div class="case-content">
+          <h3>标杆案例 ① · 众邦东湄康养中心</h3>
+          <p>
+            位于金华市金东区多湖街道东湄未来社区核心区，2025 年 1 月 14 日正式启幕。众邦东湄中心以“家庭化照护、社区化融合、智慧化赋能”为理念，打造“老有所助/学/为/医/养”五位一体社区嵌入式为老服务综合体。
+          </p>
+          <p>
+            一层设银龄学堂、全科卫生室、营养食堂；二层设 20 张适老化照护床位（日托/短托/长期托养，持证护理 24 小时）；家庭养老床位、绿色转诊通道、物联网床垫/紧急呼叫/无感安防，让长者在家门口即可获得全周期守护。
+          </p>
+          <div class="case-features">
+            <span class="case-tag">20 张适老化床位</span>
+            <span class="case-tag">24h 持证护理</span>
+            <span class="case-tag">智慧康护系统</span>
+            <span class="case-tag">绿色转诊通道</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-card reveal delay-1" data-editable>
+        <div class="case-media">
+          <img src="assets/jidao.png" alt="积道山康养旅居小镇" />
+        </div>
+        <div class="case-content">
+          <h3>标杆案例 ② · 积道山康养旅居小镇</h3>
+          <p>
+            浙中首个山水康养休闲度假小镇，金华首家高端康养旅居生态小镇。位于省级景区积道山旅游度假区，距岭下朱高速口 5 分钟，2 小时覆盖杭州/宁波/温州，3 小时覆盖上海/江苏，总规约 240 亩，按国内五星级养老机构标准打造。
+          </p>
+          <p>
+            以“养·游·居”模式为核心，融合医疗康复、温泉养生、田园疗愈、银龄学堂，构建全龄旅居康养目的地，让长者从“养老”走向“享老”。
+          </p>
+          <div class="case-features">
+            <span class="case-tag">约 240 亩</span>
+            <span class="case-tag">五星级标准</span>
+            <span class="case-tag">养·游·居</span>
+            <span class="case-tag">长三角 2h 圈</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Culture -->
+  <section id="culture" class="section">
+    <div class="container">
+      <p class="section-label reveal">CULTURE</p>
+      <h2 class="section-title reveal">企业文化 <span>· 敬正业善行</span></h2>
+
+      <div class="culture-hero reveal" data-editable>
+        <div class="values-word">
+          <span>敬</span>
+          <span>正</span>
+          <span>业</span>
+          <span>善</span>
+          <span>行</span>
+        </div>
+        <p class="section-subtitle" style="margin: 0 auto;">敬畏生命 · 守正立命 · 专业立身 · 至诚至善 · 众志成城</p>
+      </div>
+
+      <div class="culture-grid" data-editable>
+        <div class="culture-card reveal">
+          <h3>企业使命</h3>
+          <p>用温度点亮人生每一程。从备老到享老，从养老到临终，人生的每一段都不该在暗里等待，而该被温柔照亮。</p>
+        </div>
+        <div class="culture-card reveal delay-1">
+          <h3>企业愿景</h3>
+          <p>打造智慧银龄全生态。以科技为基石、服务为温度、自研平台为支撑，构建覆盖全国核心社区的智慧康养生态体系。</p>
+        </div>
+        <div class="culture-card reveal delay-2">
+          <h3>企业精神</h3>
+          <p>众志成城 · 久久为功。养老不是百米冲刺，是一代人接着一代人往下走的远征。</p>
+        </div>
+      </div>
+
+      <p class="section-label reveal delay-3">FOUR PROMISES</p>
+      <h3 class="reveal delay-3" style="font-size: 1.6rem; margin-bottom: 1.5rem;">四份承诺</h3>
+      <div class="commitments" data-editable>
+        <div class="commitment reveal">
+          <h4>对长者 · 不负托付</h4>
+          <p>您将一生中最值得、最应有尊严的阶段托付给我们，我们交还的是全生命周期的守护。</p>
+        </div>
+        <div class="commitment reveal delay-1">
+          <h4>对员工 · 不负年华</h4>
+          <p>持证培养、职业晋升、合理回报，让专业被看见、付出被尊重。</p>
+        </div>
+        <div class="commitment reveal delay-2">
+          <h4>对企业 · 不负初心</h4>
+          <p>不做赚快钱的事，不做省流程的事，不做对不住良心的事。</p>
+        </div>
+        <div class="commitment reveal delay-3">
+          <h4>对社会 · 不负时代</h4>
+          <p>深度对接国家“9073”战略，做老龄化中国的答卷人。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Strategy -->
+  <section id="strategy" class="section">
+    <div class="container">
+      <p class="section-label reveal">STRATEGY</p>
+      <h2 class="section-title reveal">战略规划 <span>· 五年走向全国</span></h2>
+
+      <p class="section-label reveal delay-1">POLICY ALIGNMENT</p>
+      <h3 class="reveal delay-1" style="font-size: 1.6rem; margin-bottom: 1.5rem;">国家政策解读</h3>
+      <div class="policy-cards" data-editable>
+        <div class="policy-card reveal">
+          <h4>“9073”养老格局</h4>
+          <p>国家明确 90%居家、7%社区、3%机构。众邦七大生态正为此而建：居家养老覆盖“90”、社区嵌入式扎根“7”、医养机构托底“3”。</p>
+        </div>
+        <div class="policy-card reveal delay-1">
+          <h4>长期护理保险</h4>
+          <p>金华 2025 年施行长期护理保险，覆盖 540 万人。众邦深度参与长护险服务，减轻家庭照护负担。</p>
+        </div>
+        <div class="policy-card reveal delay-2">
+          <h4>银发经济国策</h4>
+          <p>国务院部署发展银发经济，鼓励智慧康养、适老化改造、社区养老。众邦以“智慧银龄全生态”精准对接政策红利。</p>
+        </div>
+        <div class="policy-card reveal delay-3">
+          <h4>“爱心卡”服务</h4>
+          <p>金华“爱心卡”集成社保卡，提供“6+N”服务，已开通 40 余万张。众邦全程参与制度设计与服务落地。</p>
+        </div>
+      </div>
+
+      <p class="section-label reveal" style="margin-top: 4rem;">2026—2030 ROADMAP</p>
+      <h3 class="reveal" style="font-size: 1.6rem; margin-bottom: 1.5rem;">五年战略规划</h3>
+      <div class="five-year" data-editable>
+        <div class="year-step reveal">
+          <span class="year">2026</span>
+          <div class="phase">市场化元年</div>
+          <p>悦年优护全国开放加盟，3 家模型店（杭/甬/金），建立招商体系。</p>
+        </div>
+        <div class="year-step reveal delay-1">
+          <span class="year">2027</span>
+          <div class="phase">长三角扩张</div>
+          <p>布局沪杭苏甬，新增 10–15 家合作/加盟店，用户破 10 万。</p>
+        </div>
+        <div class="year-step reveal delay-2">
+          <span class="year">2028</span>
+          <div class="phase">深耕年</div>
+          <p>长三角网格化覆盖，供应链降本，站点联盟完善。</p>
+        </div>
+        <div class="year-step reveal delay-3">
+          <span class="year">2029</span>
+          <div class="phase">突破年</div>
+          <p>覆盖 500+ 城市，站点破千家，用户破百万。</p>
+        </div>
+        <div class="year-step reveal delay-4">
+          <span class="year">2030</span>
+          <div class="phase">腾飞年</div>
+          <p>启动 Pre-IPO，千城万店，全国化品牌认知。</p>
+        </div>
+      </div>
+
+      <div class="future-vision reveal" data-editable>
+        <h3>未来展望</h3>
+        <p><strong>立足浙江 · 走出长三角 · 布局全国。</strong>从一家金华起家的养老服务公司，到为中国银龄人群提供全生命周期品质康养的行业标杆。众邦愿与每一位同行者，共同把灯点亮。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Partnership -->
+  <section id="partnership" class="section">
+    <div class="container">
+      <p class="section-label reveal">PARTNERSHIP</p>
+      <h2 class="section-title reveal">招商合作 <span>· 诚邀加入</span></h2>
+      <p class="section-subtitle reveal delay-1">只招认同“敬畏生命”的人。不是租品牌，是输出一整套能跑起来的系统。</p>
+
+      <div class="partner-types" data-editable>
+        <div class="partner-type reveal">
+          <span class="badge">全国招商</span>
+          <h3>城市 / 品牌加盟合伙人</h3>
+          <p>消费主品牌“悦年优护”轻资产连锁，面向全国开放。输出“品牌 + 系统 + 运营”三位一体，区别于传统加盟“收钱撒手”。</p>
+          <ul>
+            <li>统一 VI / 品牌授权保护</li>
+            <li>悦年优护 SaaS + AI 监测预警</li>
+            <li>院长特训 / 护理员持证 / 全岗位复训</li>
+            <li>供应链集采降本 30%</li>
+            <li>政府关系 / 医保对接 / 资质申报</li>
+          </ul>
+        </div>
+        <div class="partner-type reveal delay-1">
+          <span class="badge">金华本地</span>
+          <h3>直营合伙人 · 站点承包</h3>
+          <p>金华本地社区居家养老服务中心承包运营。自负盈亏、集团按营收 10% 提取管理费，分润 1:9，考核合格可续签。</p>
+          <ul>
+            <li>本期站点：婺城区城东街道社区居家养老服务中心（约 620㎡）</li>
+            <li>场地租金约 2 万元/年</li>
+            <li>履约保证金 10 万元</li>
+            <li>AI 智能体评估（技术/运营/价格）</li>
+            <li>参考年营业额约 100 万+，净利约 30 万</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="section-label reveal delay-2">CHAIN ARCHITECTURE & EIGHT POWERS</p>
+      <h3 class="reveal delay-2" style="font-size: 1.6rem; margin-bottom: 1.5rem;">连锁化架构 & 八大赋能</h3>
+      <div class="layout-card reveal delay-2" style="margin-bottom: 1.5rem; text-align: center;" data-editable>
+        <p><strong>总部（战略 + 管控 + 赋能）</strong> → <strong>区域中心（市级运营）</strong> → <strong>门店·社区站点（服务交付）</strong></p>
+      </div>
+      <div class="eight-powers" data-editable>
+        <div class="power-item reveal">
+          <span class="num">01</span>
+          <h4>品牌赋能</h4>
+          <p>统一 VI / 品牌手册 / 授权保护</p>
+        </div>
+        <div class="power-item reveal delay-1">
+          <span class="num">02</span>
+          <h4>运营赋能</h4>
+          <p>SOP / 质控 / 驻场 / 数据看板</p>
+        </div>
+        <div class="power-item reveal delay-2">
+          <span class="num">03</span>
+          <h4>技术赋能</h4>
+          <p>悦年优护 SaaS / AI / 智能设备</p>
+        </div>
+        <div class="power-item reveal delay-3">
+          <span class="num">04</span>
+          <h4>培训赋能</h4>
+          <p>院长特训 / 护理员持证 / 全岗位复训</p>
+        </div>
+        <div class="power-item reveal delay-4">
+          <span class="num">05</span>
+          <h4>供应链赋能</h4>
+          <p>集采降本 30% / 老年用品 / 康复辅具</p>
+        </div>
+        <div class="power-item reveal delay-5">
+          <span class="num">06</span>
+          <h4>营销赋能</h4>
+          <p>地推 / 社群私域 / 开业全案</p>
+        </div>
+        <div class="power-item reveal delay-1">
+          <span class="num">07</span>
+          <h4>资源赋能</h4>
+          <p>政府关系 / 医保对接 / 公建民营</p>
+        </div>
+        <div class="power-item reveal delay-2">
+          <span class="num">08</span>
+          <h4>金融赋能</h4>
+          <p>选址评估 / 投资模型 / 融资方案</p>
+        </div>
+      </div>
+
+      <div class="direct-partner reveal" style="margin-top: 3rem;" data-editable>
+        <h3>直营合伙人 · 金华本地站点承包</h3>
+        <div class="direct-grid">
+          <div class="direct-item">
+            <h4>本期站点</h4>
+            <p>婺城区城东街道社区居家养老服务中心，约 620㎡，三层。</p>
+          </div>
+          <div class="direct-item">
+            <h4>合作模式</h4>
+            <p>场地租金约 2 万/年；集团按营收 10% 提取管理费；合伙人自负盈亏。</p>
+          </div>
+          <div class="direct-item">
+            <h4>期限 & 评审</h4>
+            <p>2 年，考核合格可续签；公司 AI 智能体评估（技术 40 / 运营 30 / 价格 30）。</p>
+          </div>
+          <div class="direct-item">
+            <h4>参考收益</h4>
+            <p>市中心站点年营业额约 100 余万、净利约 30 万（以实际经营为准）。</p>
+          </div>
+        </div>
+        <div class="direct-contact">
+          <span>直营合伙联系人：廖经理</span>
+          <span class="phone">185 7679 6540</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. Contact -->
+  <section id="contact" class="section">
+    <div class="container">
+      <p class="section-label reveal">CONTACT</p>
+      <h2 class="section-title reveal">联系方式 <span>· 携手众邦</span></h2>
+      <p class="section-subtitle reveal delay-1">共筑银龄生态，让每一位长者都被善待、有尊严、有所乐。</p>
+
+      <div class="contact-grid">
+        <div class="contact-info" data-editable>
+          <div class="contact-item reveal">
+            <div class="icon">📞</div>
+            <div>
+              <h4>公司总机</h4>
+              <p>139 5796 3315</p>
+            </div>
+          </div>
+          <div class="contact-item reveal delay-1">
+            <div class="icon">🤝</div>
+            <div>
+              <h4>招商合作（全国加盟）</h4>
+              <p>汪经理 181 5790 9506</p>
+            </div>
+          </div>
+          <div class="contact-item reveal delay-2">
+            <div class="icon">🏢</div>
+            <div>
+              <h4>直营合伙（金华站点）</h4>
+              <p>廖经理 185 7679 6540</p>
+            </div>
+          </div>
+          <div class="contact-item reveal delay-3">
+            <div class="icon">📍</div>
+            <div>
+              <h4>总部地址</h4>
+              <p>浙江省金华市金东区东湄社区 / 金潭路 49 号众邦东湄康养中心 3 楼</p>
+            </div>
+          </div>
+          <div class="contact-item reveal delay-4">
+            <div class="icon">📮</div>
+            <div>
+              <h4>邮编 / 公众号</h4>
+              <p>321000 · 微信搜索“众邦养老”</p>
+            </div>
+          </div>
+        </div>
+        <div class="contact-visual reveal delay-2">
+          <img src="assets/center.jpg" alt="众邦东湄康养中心" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. End -->
+  <section id="end" class="section">
+    <div class="parallax-bg">
+      <div class="glow glow-1"></div>
+      <div class="glow glow-2"></div>
+    </div>
+    <div class="container" style="position: relative; z-index: 1;">
+      <div class="end-logo reveal-scale">
+        <img src="assets/logo.png" alt="众邦康养 Logo" />
+      </div>
+      <h2 class="reveal" data-editable>智守万家 · 银龄守护</h2>
+      <p class="reveal delay-1" data-editable>打造智慧银龄全生态<br />感谢观看 · Thank You</p>
+      <a href="#cover" class="back-top reveal delay-2">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        返回顶部
+      </a>
+    </div>
+  </section>
+
+  <script>
+    // IntersectionObserver for reveal animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          // Optional: unobserve after first reveal
+          // observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -50px 0px'
+    });
+
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => observer.observe(el));
+
+    // Rolling number animation for stats
+    const statObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.dataset.target, 10);
+          const suffix = el.dataset.suffix || '';
+          animateNumber(el, target, 1500);
+          statObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.stat-number').forEach(el => statObserver.observe(el));
+
+    function animateNumber(el, target, duration) {
+      const start = 0;
+      const startTime = performance.now();
+      function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const ease = 1 - Math.pow(1 - progress, 3);
+        const current = Math.floor(start + (target - start) * ease);
+        el.textContent = current.toLocaleString() + suffix(target);
+        if (progress < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+    }
+
+    function suffix(target) {
+      // Static suffix handled by label text, just return empty here
+      return '';
+    }
+
+    // Parallax effect for glows and background elements
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          const scrollY = window.scrollY;
+          document.querySelectorAll('.glow').forEach((glow, index) => {
+            const speed = 0.05 + (index * 0.02);
+            glow.style.transform = `translateY(${scrollY * speed}px)`;
+          });
+
+          // Parallax for cover content
+          const cover = document.querySelector('#cover .cover-content');
+          if (cover) {
+            const coverSection = document.getElementById('cover');
+            const rect = coverSection.getBoundingClientRect();
+            if (rect.bottom > 0) {
+              cover.style.transform = `translateY(${scrollY * 0.15}px)`;
+              cover.style.opacity = 1 - Math.min(scrollY / (rect.height * 0.6), 1);
+            }
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+
+    // Active nav dot
+    const sections = document.querySelectorAll('section[id]');
+    const navDots = document.querySelectorAll('.nav-dots a');
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          navDots.forEach(dot => {
+            dot.classList.toggle('active', dot.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+    sections.forEach(sec => sectionObserver.observe(sec));
+
+    // Zoom / font-size controls
+    const zoomLevels = ['fs-1', 'fs-2', 'fs-3', 'fs-4'];
+    let currentZoom = 0;
+    const body = document.body;
+    const zoomIn = document.getElementById('zoomIn');
+    const zoomOut = document.getElementById('zoomOut');
+    const zoomReset = document.getElementById('zoomReset');
+
+    function updateZoom() {
+      body.classList.remove(...zoomLevels);
+      body.classList.add(zoomLevels[currentZoom]);
+      zoomReset.classList.toggle('active', currentZoom === 0);
+    }
+
+    zoomIn.addEventListener('click', () => {
+      if (currentZoom < zoomLevels.length - 1) currentZoom++;
+      updateZoom();
+    });
+
+    zoomOut.addEventListener('click', () => {
+      if (currentZoom > 0) currentZoom--;
+      updateZoom();
+    });
+
+    zoomReset.addEventListener('click', () => {
+      currentZoom = 0;
+      updateZoom();
+    });
+
+    // Fullscreen toggle
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    fullscreenBtn.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    // Edit mode toggle
+    const editBtn = document.getElementById('editBtn');
+    editBtn.addEventListener('click', () => {
+      body.classList.toggle('editing');
+      const editable = body.classList.contains('editing');
+      editBtn.classList.toggle('active', editable);
+      editBtn.textContent = editable ? '完成' : '编辑';
+      document.querySelectorAll('[data-editable]').forEach(el => {
+        el.contentEditable = editable;
+      });
+    });
+
+    // Prevent edits on toolbar/nav
+    document.querySelector('.toolbar').addEventListener('click', (e) => e.stopPropagation());
+    document.querySelector('.nav-dots').addEventListener('click', (e) => e.stopPropagation());
+  </script>
+</body>
+</html>
