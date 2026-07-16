@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>众邦康养 · 智慧银龄全生态</title>
-  <meta name="description" content="众邦康养——源于2003，2013年创立于浙江金华，医康养护智学助七位一体智慧康养全生态平台。" />
+  <meta name="description" content="众邦康养——智守万家，银龄守护。医康养护智学助七位一体智慧康养全生态平台。">
   <style>
     :root {
       --bg-dark: #0b0f1a;
@@ -126,6 +125,43 @@
       color: #fff;
       border-color: transparent;
       font-weight: 600;
+    }
+
+    .toolbar #saveBtn {
+      background: var(--gradient-warm);
+      color: #fff;
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    .toolbar #saveBtn:hover {
+      background: var(--accent-amber);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    /* Save toast */
+    .save-toast {
+      position: fixed;
+      top: 4.5rem;
+      right: 1rem;
+      z-index: 10000;
+      background: rgba(17, 24, 39, 0.95);
+      border: 1px solid var(--accent-amber);
+      color: var(--text-light);
+      padding: 0.7rem 1.1rem;
+      border-radius: 14px;
+      font-size: 0.85rem;
+      box-shadow: var(--shadow-soft);
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .save-toast.show {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .toolbar .zoom-group {
@@ -393,17 +429,18 @@
     }
 
     #cover .logo-wrap {
-      width: 180px;
-      height: 180px;
+      width: min(420px, 80vw);
+      max-width: 420px;
+      height: auto;
       margin: 0 auto 2rem;
-      background: rgba(255, 255, 255, 0.95);
-      border-radius: 2rem;
+      background: transparent;
+      border-radius: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255,255,255,0.1);
+      box-shadow: none;
       overflow: hidden;
-      padding: 1.5rem;
+      padding: 0;
     }
 
     #cover .logo-wrap img {
@@ -584,104 +621,112 @@
       background: var(--bg-dark);
     }
 
-    .timeline {
-      position: relative;
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 2rem 0;
+    .timeline-illustration {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin: 2rem 0 3rem;
     }
 
-    .timeline::before {
-      content: "";
-      position: absolute;
-      left: 50%;
-      top: 0;
-      bottom: 0;
-      width: 3px;
-      background: var(--gradient-warm-horizontal);
-      transform: translateX(-50%);
+    .timeline-illustration img {
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.08);
+      background: #fff;
+      box-shadow: var(--shadow-soft);
+    }
+
+    @media (max-width: 900px) {
+      .timeline-illustration {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .horizontal-timeline {
+      position: relative;
+      margin-top: 2rem;
+    }
+
+    .timeline-track {
+      display: flex;
+      gap: 1.25rem;
+      overflow-x: auto;
+      padding: 0 0.5rem 2.5rem;
+      scroll-snap-type: x mandatory;
+      position: relative;
+      z-index: 1;
+    }
+
+    .timeline-track::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .timeline-track::-webkit-scrollbar-track {
+      background: rgba(255,255,255,0.05);
       border-radius: 3px;
     }
 
-    .timeline-item {
-      position: relative;
-      width: 50%;
-      padding: 1rem 2.5rem;
-      margin-bottom: 1rem;
+    .timeline-track::-webkit-scrollbar-thumb {
+      background: var(--gradient-warm);
+      border-radius: 3px;
     }
 
-    .timeline-item:nth-child(odd) {
-      left: 0;
-      text-align: right;
+    .timeline-card {
+      flex: 0 0 280px;
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      scroll-snap-align: start;
+      transition: var(--transition);
     }
 
-    .timeline-item:nth-child(even) {
-      left: 50%;
-      text-align: left;
+    .timeline-card:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-6px);
+      border-color: rgba(249,115,22,0.25);
     }
 
-    .timeline-item::after {
-      content: "";
-      position: absolute;
-      top: 1.6rem;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--bg-dark);
-      border: 3px solid var(--accent-amber);
-      z-index: 2;
-    }
-
-    .timeline-item:nth-child(odd)::after {
-      right: -8px;
-    }
-
-    .timeline-item:nth-child(even)::after {
-      left: -8px;
-    }
-
-    .timeline-year {
+    .timeline-card .card-year {
       display: inline-block;
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       font-weight: 900;
-      color: var(--accent-amber);
-      margin-bottom: 0.35rem;
+      color: #fff;
+      background: var(--gradient-warm);
+      padding: 0.25rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
     }
 
-    .timeline-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
+    .timeline-card h4 {
+      font-size: 1.1rem;
       color: var(--text-light);
+      margin: 0 0 0.5rem;
     }
 
-    .timeline-desc {
-      font-size: 0.95rem;
+    .timeline-card p {
+      font-size: 0.92rem;
       color: var(--text-muted);
       line-height: 1.7;
+      margin: 0 0 0.75rem;
     }
 
-    .timeline-img {
-      margin-top: 1rem;
+    .timeline-card .card-img {
       border-radius: var(--radius-sm);
       overflow: hidden;
       border: 1px solid rgba(255,255,255,0.08);
     }
 
-    .timeline-item:nth-child(odd) .timeline-img {
-      margin-left: auto;
-    }
-
-    .timeline-img img {
+    .timeline-card .card-img img {
       width: 100%;
-      max-width: 260px;
-      height: auto;
-      display: block;
+      height: 130px;
       object-fit: cover;
+      display: block;
       transition: transform 0.6s;
     }
 
-    .timeline-img:hover img {
+    .timeline-card:hover .card-img img {
       transform: scale(1.05);
     }
 
@@ -690,20 +735,36 @@
       background: var(--bg-deep);
     }
 
+    .org-chart-img {
+      margin: 0 auto 3rem;
+      max-width: 1200px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: var(--shadow-soft);
+      background: #fff;
+    }
+
+    .org-chart-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
     .org-tree {
       display: grid;
       grid-template-columns: 1fr;
       gap: 1.5rem;
-      max-width: 1000px;
+      max-width: 1200px;
       margin: 0 auto;
     }
 
     .org-root {
       text-align: center;
-      padding: 1.5rem;
+      padding: 1.25rem;
       background: var(--gradient-warm);
       border-radius: var(--radius);
-      font-size: 1.3rem;
+      font-size: 1.2rem;
       font-weight: 800;
       color: #fff;
       box-shadow: var(--shadow-soft);
@@ -711,7 +772,7 @@
 
     .org-branches {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 1.25rem;
     }
 
@@ -719,7 +780,7 @@
       background: var(--bg-card);
       border: 1px solid rgba(255, 255, 255, 0.06);
       border-radius: var(--radius);
-      padding: 1.5rem;
+      padding: 1.25rem 1.5rem;
       transition: var(--transition);
     }
 
@@ -730,7 +791,7 @@
     }
 
     .org-branch h4 {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       color: var(--accent-amber);
       margin: 0 0 0.75rem;
       display: flex;
@@ -742,13 +803,16 @@
       margin: 0;
       padding: 0;
       list-style: none;
+      max-height: 320px;
+      overflow-y: auto;
     }
 
     .org-branch li {
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       color: var(--text-muted);
-      padding: 0.35rem 0;
+      padding: 0.3rem 0;
       border-bottom: 1px solid rgba(255,255,255,0.04);
+      line-height: 1.5;
     }
 
     .org-branch li:last-child {
@@ -1748,7 +1812,8 @@
 
   <!-- Toolbar -->
   <div class="toolbar" aria-label="页面工具">
-    <button id="editBtn" title="在线编辑">编辑</button>
+    <button id="editBtn" title="在线编辑" class="">编辑</button>
+    <button id="saveBtn" title="保存编辑内容（本地缓存并下载快照）">保存</button>
     <button id="fullscreenBtn" title="全屏">全屏</button>
     <div class="zoom-group">
       <button id="zoomOut" title="缩小字号">A−</button>
@@ -1757,13 +1822,16 @@
     </div>
   </div>
 
+  <!-- Save toast -->
+  <div class="save-toast" id="saveToast" role="status" aria-live="polite"></div>
+
   <!-- Nav dots -->
   <nav class="nav-dots" aria-label="章节导航">
-    <a href="#cover" data-label="封面" class="active"></a>
-    <a href="#toc" data-label="目录"></a>
-    <a href="#overview" data-label="企业概况"></a>
-    <a href="#history" data-label="发展历程"></a>
-    <a href="#layout" data-label="区位布局"></a>
+    <a href="#cover" data-label="封面" class=""></a>
+    <a href="#toc" data-label="目录" class=""></a>
+    <a href="#overview" data-label="企业概况" class=""></a>
+    <a href="#history" data-label="发展历程" class=""></a>
+    <a href="#layout" data-label="区位布局" class="active"></a>
     <a href="#business" data-label="核心业务"></a>
     <a href="#team" data-label="专业团队"></a>
     <a href="#cases" data-label="标杆案例"></a>
@@ -1777,76 +1845,69 @@
   <!-- 1. Cover -->
   <section id="cover" class="section">
     <div class="parallax-bg">
-      <div class="glow glow-1"></div>
-      <div class="glow glow-2"></div>
-      <div class="glow glow-3"></div>
+      <div class="glow glow-1" style="transform: translateY(330px);"></div>
+      <div class="glow glow-2" style="transform: translateY(462px);"></div>
+      <div class="glow glow-3" style="transform: translateY(594px);"></div>
     </div>
-    <div class="cover-content container">
-      <div class="logo-wrap reveal-scale">
-        <img src="assets/logo.png" alt="众邦康养 Logo" />
+    <div class="cover-content container" style="transform: translateY(135.3px); opacity: 0;">
+      <div class="logo-wrap reveal-scale visible">
+        <img src="assets/logo-main.png" alt="众邦康养 Logo">
       </div>
-      <h1 class="reveal" data-editable>众邦康养</h1>
-      <p class="slogan reveal delay-1" data-editable>智守万家 · 银龄守护</p>
-      <p class="tagline reveal delay-2" data-editable>
-        源于 2003，2013 年创立于浙江金华<br />
-        以二级康复医院为医疗底座、自研智慧养老 SaaS 为数字引擎<br />
-        医 · 康 · 养 · 护 · 智 · 学 · 助 七位一体智慧康养全生态平台
-      </p>
-      <div class="year-badge reveal delay-3" data-editable>
+      <p class="slogan reveal delay-1 visible" data-editable="">智守万家 · 银龄守护</p>
+      <div class="year-badge reveal delay-3 visible" data-editable="">
         <span>2026</span>
         <span>市场化元年 · 悦年优护全国开放</span>
       </div>
     </div>
     <div class="scroll-hint">
       <span>向下滚动</span>
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"></path></svg>
     </div>
   </section>
 
   <!-- 2. TOC -->
   <section id="toc" class="section">
     <div class="container">
-      <p class="section-label reveal">CONTENTS</p>
-      <h2 class="section-title reveal">目录</h2>
-      <p class="section-subtitle reveal delay-1">十三篇章，一览众邦二十三年康养远征与市场化新篇。</p>
+      <p class="section-label reveal visible">CONTENTS</p>
+      <h2 class="section-title reveal visible">目录</h2>
       <div class="toc-grid">
-        <a class="toc-item reveal delay-1" href="#overview">
+        <a class="toc-item reveal delay-1 visible" href="#overview">
           <span class="toc-num">01</span>
           <span class="toc-text">企业概况 <small>我们是谁</small></span>
         </a>
-        <a class="toc-item reveal delay-2" href="#history">
+        <a class="toc-item reveal delay-2 visible" href="#history">
           <span class="toc-num">02</span>
           <span class="toc-text">发展历程 <small>二十三年四跃迁</small></span>
         </a>
-        <a class="toc-item reveal delay-3" href="#layout">
+        <a class="toc-item reveal delay-3 visible" href="#layout">
           <span class="toc-num">03</span>
           <span class="toc-text">区位布局 <small>公司架构全览</small></span>
         </a>
-        <a class="toc-item reveal delay-4" href="#business">
+        <a class="toc-item reveal delay-4 visible" href="#business">
           <span class="toc-num">04</span>
           <span class="toc-text">核心业务 <small>七位一体与壁垒</small></span>
         </a>
-        <a class="toc-item reveal delay-1" href="#team">
+        <a class="toc-item reveal delay-1 visible" href="#team">
           <span class="toc-num">05</span>
           <span class="toc-text">专业团队 <small>人才即壁垒</small></span>
         </a>
-        <a class="toc-item reveal delay-2" href="#cases">
+        <a class="toc-item reveal delay-2 visible" href="#cases">
           <span class="toc-num">06</span>
           <span class="toc-text">标杆案例 <small>东湄 · 积道山</small></span>
         </a>
-        <a class="toc-item reveal delay-3" href="#culture">
+        <a class="toc-item reveal delay-3 visible" href="#culture">
           <span class="toc-num">07</span>
           <span class="toc-text">企业文化 <small>敬正业善行</small></span>
         </a>
-        <a class="toc-item reveal delay-4" href="#strategy">
+        <a class="toc-item reveal delay-4 visible" href="#strategy">
           <span class="toc-num">08</span>
           <span class="toc-text">战略规划 <small>2026—2030</small></span>
         </a>
-        <a class="toc-item reveal delay-1" href="#partnership">
+        <a class="toc-item reveal delay-1 visible" href="#partnership">
           <span class="toc-num">09</span>
           <span class="toc-text">招商合作 <small>两类合伙人</small></span>
         </a>
-        <a class="toc-item reveal delay-2" href="#contact">
+        <a class="toc-item reveal delay-2 visible" href="#contact">
           <span class="toc-num">10</span>
           <span class="toc-text">联系方式 <small>携手众邦</small></span>
         </a>
@@ -1857,13 +1918,13 @@
   <!-- 3. Overview -->
   <section id="overview" class="section">
     <div class="parallax-bg">
-      <div class="glow glow-1" style="top: 20%; right: -15%; left: auto;"></div>
-      <div class="glow glow-3" style="top: 60%; left: -10%;"></div>
+      <div class="glow glow-1" style="top: 20%; right: -15%; left: auto; transform: translateY(726px);"></div>
+      <div class="glow glow-3" style="top: 60%; left: -10%; transform: translateY(858px);"></div>
     </div>
     <div class="container" style="position: relative; z-index: 1;">
-      <p class="section-label reveal">ABOUT ZHONGBANG</p>
-      <h2 class="section-title reveal">企业概况 <span>· 我们是谁</span></h2>
-      <div class="intro-text reveal delay-1" data-editable>
+      <p class="section-label reveal visible">ABOUT ZHONGBANG</p>
+      <h2 class="section-title reveal visible">企业概况 <span>· 我们是谁</span></h2>
+      <div class="intro-text reveal delay-1 visible" data-editable="">
         <p>
           众邦康养集团源于 <strong>2003 年</strong>、2013 年创立于浙江金华，是一家以二级康复医院为医疗底座、以自研智慧养老 SaaS 平台为数字引擎的<strong>“医、康、养、护、智、学、助”七位一体</strong>智慧康养全生态平台。
         </p>
@@ -1874,38 +1935,38 @@
           秉承<strong>“用温度点亮人生每一程”</strong>的企业使命，众邦以<strong>“打造智慧银龄全生态”</strong>为愿景，践行<strong>“智守万家·银龄守护”</strong>的品牌承诺。2026 年，众邦迈入市场化元年，消费主品牌“悦年优护”面向全国开放加盟，立足浙江、走出长三角、布局全国，让每一位长者都被善待、有尊严、有所乐。
         </p>
       </div>
-      <div class="stats-grid" data-editable>
-        <div class="stat-card reveal delay-1">
-          <div class="stat-number" data-target="23">0</div>
+      <div class="stats-grid" data-editable="">
+        <div class="stat-card reveal delay-1 visible">
+          <div class="stat-number" data-target="23">23</div>
           <div class="stat-label">深耕康养年</div>
         </div>
-        <div class="stat-card reveal delay-2">
-          <div class="stat-number" data-target="30">0</div>
+        <div class="stat-card reveal delay-2 visible">
+          <div class="stat-number" data-target="30">30</div>
           <div class="stat-label">分支机构 30+</div>
         </div>
-        <div class="stat-card reveal delay-3">
-          <div class="stat-number" data-target="2000">0</div>
+        <div class="stat-card reveal delay-3 visible">
+          <div class="stat-number" data-target="2000">2,000</div>
           <div class="stat-label">管理床位 2000+</div>
         </div>
-        <div class="stat-card reveal delay-4">
-          <div class="stat-number" data-target="800">0</div>
+        <div class="stat-card reveal delay-4 visible">
+          <div class="stat-number" data-target="800">800</div>
           <div class="stat-label">专业团队 800+</div>
         </div>
-        <div class="stat-card reveal delay-1">
-          <div class="stat-number" data-target="30000">0</div>
+        <div class="stat-card reveal delay-1 visible">
+          <div class="stat-number" data-target="30000">30,000</div>
           <div class="stat-label">累计服务家庭</div>
         </div>
-        <div class="stat-card reveal delay-2">
-          <div class="stat-number" data-target="95">0</div>
+        <div class="stat-card reveal delay-2 visible">
+          <div class="stat-number" data-target="95">95</div>
           <div class="stat-label">护理员持证率 %</div>
         </div>
-        <div class="stat-card reveal delay-3">
-          <div class="stat-number" data-target="95">0</div>
+        <div class="stat-card reveal delay-3 visible">
+          <div class="stat-number" data-target="95">95</div>
           <div class="stat-label">连续三年入住率 %</div>
         </div>
-        <div class="stat-card reveal delay-4">
-          <div class="stat-number" data-target="50">0</div>
-          <div class="stat-label">省市级荣誉 50+</div>
+        <div class="stat-card reveal delay-4 visible">
+          <div class="stat-number" data-target="20">20</div>
+          <div class="stat-label">省市级荣誉 20+</div>
         </div>
       </div>
     </div>
@@ -1914,84 +1975,92 @@
   <!-- 4. History -->
   <section id="history" class="section">
     <div class="container">
-      <p class="section-label reveal">HISTORY</p>
-      <h2 class="section-title reveal">发展历程 <span>· 二十三年四跃迁</span></h2>
-      <p class="section-subtitle reveal delay-1">从一张康复床位到智慧康养全生态，每一步都回应时代之需。</p>
-      <div class="timeline" data-editable>
-        <div class="timeline-item reveal">
-          <span class="timeline-year">2003</span>
-          <h4 class="timeline-title">品牌启航 · 入局康养</h4>
-          <p class="timeline-desc">创始人杨树清入局医疗康养赛道，在浙江金华开启探索。</p>
-        </div>
-        <div class="timeline-item reveal delay-1">
-          <span class="timeline-year">2009</span>
-          <h4 class="timeline-title">企业筑基</h4>
-          <p class="timeline-desc">上海众邦医院投资管理公司成立，医疗+康养双轨布局。</p>
-        </div>
-        <div class="timeline-item reveal delay-2">
-          <span class="timeline-year">2013</span>
-          <h4 class="timeline-title">医疗底座</h4>
-          <p class="timeline-desc">筹建金华首家二级专科康复医院——众康康复医院，100 余张床位，奠定医养结合根基。</p>
-          <div class="timeline-img"><img src="assets/facility.jpg" alt="康养楼" /></div>
-        </div>
-        <div class="timeline-item reveal delay-1">
-          <span class="timeline-year">2015</span>
-          <h4 class="timeline-title">医养并行</h4>
-          <p class="timeline-desc">众康医院正式运营；同址设立金华市婺城区众邦老年保健怡养院，医养结合落地。</p>
-        </div>
-        <div class="timeline-item reveal delay-2">
-          <span class="timeline-year">2016</span>
-          <h4 class="timeline-title">省级标杆</h4>
-          <p class="timeline-desc">获评“浙江省知名民办养老机构”（浙江省民政厅），确立区域公信力。</p>
-        </div>
-        <div class="timeline-item reveal delay-1">
-          <span class="timeline-year">2017</span>
-          <h4 class="timeline-title">公建民营首标</h4>
-          <p class="timeline-desc">承接金东区多湖敬老院，金华首个公建民营养老项目，验证市场化力量承接公共服务。</p>
-        </div>
-        <div class="timeline-item reveal delay-2">
-          <span class="timeline-year">2018</span>
-          <h4 class="timeline-title">双标杆落地</h4>
-          <p class="timeline-desc">成立金东悦年怡养护理院；承接运营城东街道首家浙江省标准街道示范型居家养老服务中心。</p>
-        </div>
-        <div class="timeline-item reveal delay-1">
-          <span class="timeline-year">2019</span>
-          <h4 class="timeline-title">15 分钟圈成型</h4>
-          <p class="timeline-desc">运营 17 家省级标准示范型居家养老服务中心，15 分钟养老服务圈初步成型。</p>
-          <div class="timeline-img"><img src="assets/center.jpg" alt="居家养老服务中心" /></div>
-        </div>
-        <div class="timeline-item reveal delay-2">
-          <span class="timeline-year">2021</span>
-          <h4 class="timeline-title">多点落地 + 政企协同</h4>
-          <p class="timeline-desc">落地东阳千祥养老服务中心、武义悦年护理院；与国企合资成立金开养老产业开发有限公司；承接 96120 非急救转运。</p>
-        </div>
-        <div class="timeline-item reveal delay-1">
-          <span class="timeline-year">2022</span>
-          <h4 class="timeline-title">体系成型</h4>
-          <p class="timeline-desc">累计运营机构三十余家、超千张床位、超千人员工；自研智慧养老数字化平台上线。</p>
-        </div>
-        <div class="timeline-item reveal delay-2">
-          <span class="timeline-year">2023</span>
-          <h4 class="timeline-title">数字标杆</h4>
-          <p class="timeline-desc">建成金华市首家智慧居家养老展示中心，智能穿戴、适老化样板间、远程监护三大场景落地。</p>
-        </div>
-        <div class="timeline-item reveal delay-1">
-          <span class="timeline-year">2024</span>
-          <h4 class="timeline-title">场景创新</h4>
-          <p class="timeline-desc">创立乐悠年老年大学，首年学员 1500+；打造浙江省首家社区嵌入式为老服务综合体。</p>
-          <div class="timeline-img"><img src="assets/culture.jpg" alt="银龄文化活动" /></div>
-        </div>
-        <div class="timeline-item reveal delay-2">
-          <span class="timeline-year">2025</span>
-          <h4 class="timeline-title">高阶迭代</h4>
-          <p class="timeline-desc">运营金华首家综合性老年服务中心、首家“院院联动”医养结合院区金开苏孟康养中心；投资上亿级积道山康养项目（240 亩）。</p>
-          <div class="timeline-img"><img src="assets/event.jpg" alt="老年活动中心启用" /></div>
-        </div>
-        <div class="timeline-item reveal delay-1">
-          <span class="timeline-year">2026</span>
-          <h4 class="timeline-title">市场化元年</h4>
-          <p class="timeline-desc">967360 线上便民服务平台 + 悦年优护小程序上线；孵化“悦年优护”子品牌，全国招商/加盟开放，走出浙江。</p>
-          <div class="timeline-img"><img src="assets/community.jpg" alt="众邦社区服务" /></div>
+      <p class="section-label reveal visible">HISTORY</p>
+      <h2 class="section-title reveal visible">发展历程 <span>· 二十三年四跃迁</span></h2>
+      <p class="section-subtitle reveal delay-1 visible">从一张康复床位到智慧康养全生态，每一步都回应时代之需。</p>
+
+      <div class="timeline-illustration reveal visible">
+        <img src="assets/timeline_2003_2019.png" alt="品牌发展历程 2003-2019">
+        <img src="assets/timeline_2021_2026.png" alt="品牌发展历程 2021-2026">
+      </div>
+
+      <div class="horizontal-timeline" data-editable="">
+        <div class="timeline-track">
+          <div class="timeline-card reveal visible">
+            <span class="card-year">2003</span>
+            <h4>品牌启航 · 入局康养</h4>
+            <p>创始人杨树清入局医疗康养赛道，在浙江金华开启探索。</p>
+          </div>
+          <div class="timeline-card reveal delay-1 visible">
+            <span class="card-year">2009</span>
+            <h4>企业筑基</h4>
+            <p>上海众邦医院投资管理公司成立，医疗+康养双轨布局。</p>
+          </div>
+          <div class="timeline-card reveal delay-2 visible">
+            <span class="card-year">2013</span>
+            <h4>医疗底座</h4>
+            <p>筹建金华首家二级专科康复医院——众康康复医院，奠定医养结合根基。</p>
+            <div class="card-img"><img src="assets/hospital.png" alt="众康康复医院"></div>
+          </div>
+          <div class="timeline-card reveal delay-1 visible">
+            <span class="card-year">2015</span>
+            <h4>医养并行</h4>
+            <p>众康医院正式运营；同址设立金华市婺城区众邦老年保健怡养院。</p>
+          </div>
+          <div class="timeline-card reveal delay-2 visible">
+            <span class="card-year">2016</span>
+            <h4>省级标杆</h4>
+            <p>获评“浙江省知名民办养老机构”，确立区域公信力。</p>
+          </div>
+          <div class="timeline-card reveal delay-1">
+            <span class="card-year">2017</span>
+            <h4>公建民营首标</h4>
+            <p>承接金东区多湖敬老院，金华首个公建民营养老项目。</p>
+          </div>
+          <div class="timeline-card reveal delay-2">
+            <span class="card-year">2018</span>
+            <h4>双标杆落地</h4>
+            <p>成立金东悦年怡养护理院；承接运营城东街道首家省级标准街道示范型居家养老服务中心。</p>
+          </div>
+          <div class="timeline-card reveal delay-1">
+            <span class="card-year">2019</span>
+            <h4>15 分钟圈成型</h4>
+            <p>运营 17 家省级标准示范型居家养老服务中心，15 分钟养老服务圈初步成型。</p>
+            <div class="card-img"><img src="assets/center.jpg" alt="居家养老服务中心"></div>
+          </div>
+          <div class="timeline-card reveal delay-2">
+            <span class="card-year">2021</span>
+            <h4>多点落地 + 政企协同</h4>
+            <p>落地东阳千祥养老服务中心、武义悦年护理院；与国企合资成立金开养老产业开发有限公司；承接 96120 非急救转运。</p>
+          </div>
+          <div class="timeline-card reveal delay-1">
+            <span class="card-year">2022</span>
+            <h4>体系成型</h4>
+            <p>累计运营机构三十余家、超千张床位、超千人员工；自研智慧养老数字化平台上线。</p>
+          </div>
+          <div class="timeline-card reveal delay-2">
+            <span class="card-year">2023</span>
+            <h4>数字标杆</h4>
+            <p>建成金华市首家智慧居家养老展示中心，智能穿戴、适老化样板间、远程监护三大场景落地。</p>
+          </div>
+          <div class="timeline-card reveal delay-1">
+            <span class="card-year">2024</span>
+            <h4>场景创新</h4>
+            <p>创立乐悠年老年大学，首年学员 1500+；打造浙江省首家社区嵌入式为老服务综合体。</p>
+            <div class="card-img"><img src="assets/culture.jpg" alt="银龄文化活动"></div>
+          </div>
+          <div class="timeline-card reveal delay-2">
+            <span class="card-year">2025</span>
+            <h4>高阶迭代</h4>
+            <p>运营金华首家综合性老年服务中心、首家“院院联动”医养结合院区金开苏孟康养中心；投资积道山康养项目。</p>
+            <div class="card-img"><img src="assets/event.jpg" alt="老年活动中心启用"></div>
+          </div>
+          <div class="timeline-card reveal delay-1">
+            <span class="card-year">2026</span>
+            <h4>市场化元年</h4>
+            <p>967360 线上便民服务平台 + 悦年优护小程序上线；孵化“悦年优护”子品牌，全国招商/加盟开放，走出浙江。</p>
+            <div class="card-img"><img src="assets/community.jpg" alt="众邦社区服务"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -2000,61 +2069,93 @@
   <!-- 5. Layout -->
   <section id="layout" class="section">
     <div class="container">
-      <p class="section-label reveal">LAYOUT</p>
-      <h2 class="section-title reveal">区位布局 <span>· 公司架构全览</span></h2>
-      <p class="section-subtitle reveal delay-1">总部金华，以长三角为核心，构建“机构—社区—居家”三级联动服务网络。</p>
-      <div class="org-tree" data-editable>
-        <div class="org-root reveal">金华市众邦养老服务有限公司（众邦康养集团）</div>
+      <p class="section-label reveal visible">LAYOUT</p>
+      <h2 class="section-title reveal visible">区位布局 <span>· 公司架构全览</span></h2>
+      <p class="section-subtitle reveal delay-1 visible">总部金华，以长三角为核心，构建“机构—社区—居家”三级联动服务网络。</p>
+
+      <div class="org-chart-img reveal visible">
+        <img src="assets/pptx_zhongbang/ppt/media/image9.png" alt="众邦康养集团组织架构">
+      </div>
+
+      <div class="org-tree" data-editable="">
+        <div class="org-root reveal visible">金华市众邦养老服务有限公司（众邦康养集团）</div>
         <div class="org-branches">
-          <div class="org-branch reveal delay-1">
-            <h4>🏥 医疗底座</h4>
+          <div class="org-branch reveal delay-1 visible">
+            <h4>🏠 养老机构（7 家）</h4>
             <ul>
-              <li>众康康复医院</li>
-              <li>金东悦年怡养护理院</li>
-              <li>武义悦年护理院（王宅/新宅院区）</li>
-              <li>婺城区众邦老年保健怡养院</li>
+              <li>金华众邦东湄康养中心</li>
+              <li>金华金开养老苏孟卫生院</li>
+              <li>金华市金东区多湖街道敬老院</li>
+              <li>金华经济技术开发区罗埠镇敬老院</li>
+              <li>金华经济技术开发区敬老院</li>
+              <li>金华市武义县王宅中心敬老院</li>
+              <li>金华市武义县新宅中心敬老院</li>
             </ul>
           </div>
-          <div class="org-branch reveal delay-2">
-            <h4>🏠 养老机构</h4>
+          <div class="org-branch reveal delay-2 visible">
+            <h4>🏥 医疗机构</h4>
             <ul>
-              <li>金开苏孟康养中心</li>
-              <li>金东区多湖敬老院</li>
-              <li>东阳市众邦千祥养老服务中心</li>
-              <li>金开养老产业开发有限公司（高放路项目）</li>
+              <li>金华市众康康复医院</li>
+              <li>金华金东悦年护理院</li>
             </ul>
           </div>
-          <div class="org-branch reveal delay-3">
-            <h4>🏘️ 社区居家</h4>
+          <div class="org-branch reveal delay-3 visible">
+            <h4>🏘️ 居家养老服务中心（25 家）</h4>
             <ul>
-              <li>金东区多湖街道居家养老服务中心</li>
-              <li>城东街道社区居家养老服务中心</li>
-              <li>众邦东湄社区嵌入式综合为老服务中心</li>
-              <li>25 家居家养老服务中心网络</li>
+              <li>金华市婺城区城东街道居家养老服务中心</li>
+              <li>金华市婺城区城中街道居家养老服务中心</li>
+              <li>金华市婺城区琅琊镇居家养老服务中心</li>
+              <li>金华市婺城区竹马乡居家养老服务中心</li>
+              <li>金华市婺城区乾西乡居家养老服务中心</li>
+              <li>金华市婺城区长山乡居家养老服务中心</li>
+              <li>金华市婺城区安地镇居家养老服务中心</li>
+              <li>金华市婺城区塔石乡居家养老服务中心</li>
+              <li>金华市婺城区蒋堂镇居家养老服务中心</li>
+              <li>金华经济技术开发区江南街道居家养老服务中心</li>
+              <li>金华经济技术开发区三江街道居家养老服务中心</li>
+              <li>金华经济技术开发区西关街道居家养老服务中心</li>
+              <li>金华经济技术开发区苏孟乡居家养老服务中心</li>
+              <li>金华经济技术开发区罗埠镇居家养老服务中心</li>
+              <li>金华经济技术开发区洋埠镇居家养老服务中心</li>
+              <li>金华经济技术开发区西关街道金艺社区居家养老服务中心</li>
+              <li>金华市金东区多湖街道居家养老服务中心</li>
+              <li>金华市金东区东孝街道居家养老服务中心</li>
+              <li>金华市金东区东湄未来社区居家养老服务中心</li>
+              <li>金华市金东区大项居家养老服务中心</li>
+              <li>金华市武义县泉溪镇居家养老服务中心</li>
+              <li>金华市武义县新宅镇居家养老服务中心</li>
+              <li>金华市武义县壶山街道居家养老服务中心</li>
+              <li>金华市东阳市巍山镇居家养老服务中心</li>
+              <li>金华市东阳市千祥镇居家养老服务中心</li>
             </ul>
           </div>
-          <div class="org-branch reveal delay-4">
-            <h4>🌐 智慧 & 生态</h4>
+          <div class="org-branch reveal delay-4 visible">
+            <h4>🌐 智慧 &amp; 生态 &amp; 其他</h4>
             <ul>
               <li>悦年优护智慧养老 SaaS 平台</li>
-              <li>967360 线上便民服务平台</li>
+              <li>967360 综合为老服务平台运营中心</li>
               <li>96120 非急救转运</li>
               <li>积道山康养旅居小镇</li>
-              <li>乐悠年老年大学</li>
+              <li>金东区老年活动中心</li>
+              <li>乐悠年东湄校区</li>
+              <li>乐悠年和悦校区</li>
+              <li>乐悠年西关校区（筹）</li>
+              <li>乐悠年城北校区（筹）</li>
+              <li>义乌市復元医院 · 医院陪护合作</li>
             </ul>
           </div>
         </div>
       </div>
-      <div class="layout-map" data-editable>
-        <div class="layout-card reveal delay-1">
+      <div class="layout-map" data-editable="">
+        <div class="layout-card reveal delay-1 visible">
           <h4>总部</h4>
           <p>浙江省金华市金东区东湄社区 / 金潭路 49 号众邦东湄康养中心 3 楼</p>
         </div>
-        <div class="layout-card reveal delay-2">
+        <div class="layout-card reveal delay-2 visible">
           <h4>核心圈层</h4>
           <p>以长三角为核心，呼应国家“9073”养老格局：90%居家、7%社区、3%机构。</p>
         </div>
-        <div class="layout-card reveal delay-3">
+        <div class="layout-card reveal delay-3 visible">
           <h4>2026 模型店</h4>
           <p>杭州（省会高端）· 宁波（沿海活力）· 金华周边（根据地下沉）</p>
         </div>
@@ -2065,42 +2166,42 @@
   <!-- 6. Business -->
   <section id="business" class="section">
     <div class="parallax-bg">
-      <div class="glow glow-2" style="top: 10%; right: -20%;"></div>
-      <div class="glow glow-3" style="bottom: 20%; left: -15%; top: auto;"></div>
+      <div class="glow glow-2" style="top: 10%; right: -20%; transform: translateY(990px);"></div>
+      <div class="glow glow-3" style="bottom: 20%; left: -15%; top: auto; transform: translateY(1122px);"></div>
     </div>
     <div class="container" style="position: relative; z-index: 1;">
-      <p class="section-label reveal">CORE BUSINESS</p>
-      <h2 class="section-title reveal">核心业务 <span>· 七位一体全生态</span></h2>
+      <p class="section-label reveal visible">CORE BUSINESS</p>
+      <h2 class="section-title reveal visible">核心业务 <span>· 七位一体全生态</span></h2>
 
-      <div class="positioning reveal delay-1" data-editable>
+      <div class="positioning reveal delay-1 visible" data-editable="">
         <div class="big-characters">
-          <span>智</span>
+          <span>智慧</span>
           <span>·</span>
           <span>康</span>
           <span>养</span>
-          <span>全</span>
-          <span>生</span>
+          <span><br></span><span style="background: linear-gradient(135deg, rgb(249, 115, 22) 0%, rgb(245, 158, 11) 45%, rgb(239, 68, 68) 100%) 0% 0% / auto repeat scroll padding-box text rgba(255, 255, 255, 0.03);">·</span><span>全</span>
+          <span><br></span><span style="background: linear-gradient(135deg, rgb(249, 115, 22) 0%, rgb(245, 158, 11) 45%, rgb(239, 68, 68) 100%) 0% 0% / auto repeat scroll padding-box text rgba(255, 255, 255, 0.03);">·</span><span>生</span>
           <span>态</span>
         </div>
         <p class="section-subtitle" style="margin: 0 auto;">智慧是引擎，康养是底盘，全是连接，生态是涌现。</p>
       </div>
 
-      <div class="seven-pillars" data-editable>
-        <div class="pillar-card reveal">
+      <div class="seven-pillars" data-editable="">
+        <div class="pillar-card reveal visible">
           <div class="pillar-icon">医</div>
           <div class="pillar-content">
             <h3>医疗救治 · 众康康复医院</h3>
             <p>金华首家二级专科康复医院，设老年病科、康复医学科、内科、外科等，对内为旗下机构提供门诊、住院、体检、慢病管控与绿色通道，对外普惠社区。</p>
           </div>
         </div>
-        <div class="pillar-card reveal delay-1">
+        <div class="pillar-card reveal delay-1 visible">
           <div class="pillar-icon">康</div>
           <div class="pillar-content">
             <h3>康复调理 · 标准化医养结合机构</h3>
             <p>4 家标准化医养结合康养机构，承接术后康复、慢病长期养护、失能失智照护、高龄卧床托养，院内诊疗到康复护理无缝衔接。</p>
           </div>
         </div>
-        <div class="pillar-card reveal delay-2">
+        <div class="pillar-card reveal delay-2 visible">
           <div class="pillar-icon">养</div>
           <div class="pillar-content">
             <h3>居家养老 · 15 分钟养老圈</h3>
@@ -2141,7 +2242,7 @@
       <h2 class="section-title reveal" style="font-size: clamp(1.8rem, 4vw, 3rem);">核心竞争优势</h2>
       <p class="section-subtitle reveal delay-1">三重不可替代性 + 人才与成本渠道壁垒，构筑智慧康养全生态护城河。</p>
 
-      <div class="competitive-advantage" data-editable>
+      <div class="competitive-advantage" data-editable="">
         <div class="advantage-card reveal">
           <div class="adv-icon">医</div>
           <h3>不可复制 · 医疗底座</h3>
@@ -2159,7 +2260,7 @@
         </div>
       </div>
 
-      <div class="barriers-grid" data-editable>
+      <div class="barriers-grid" data-editable="">
         <div class="barrier-item reveal">
           <div class="barrier-num">人才</div>
           <h4>人才壁垒</h4>
@@ -2191,7 +2292,7 @@
       <h2 class="section-title reveal">专业团队 <span>· 人才即壁垒</span></h2>
       <p class="section-subtitle reveal delay-1">以敬畏之心筑团队，以专业之能护长者。</p>
 
-      <div class="leaders" data-editable>
+      <div class="leaders" data-editable="">
         <div class="leader-card reveal">
           <div class="leader-avatar">杨</div>
           <div class="leader-info">
@@ -2214,19 +2315,19 @@
       <h3 class="reveal delay-2" style="font-size: 1.6rem; margin-bottom: 1.5rem;">专业团队风采一览</h3>
       <div class="team-gallery">
         <div class="team-photo reveal delay-1">
-          <img src="assets/team.jpg" alt="护理团队" />
+          <img src="assets/team.jpg" alt="护理团队">
           <div class="caption">众康康复医院护理团队</div>
         </div>
         <div class="team-photo reveal delay-2">
-          <img src="assets/community.jpg" alt="社区服务" />
+          <img src="assets/community.jpg" alt="社区服务">
           <div class="caption">社区居家养老服务现场</div>
         </div>
         <div class="team-photo reveal delay-3">
-          <img src="assets/transport.jpg" alt="非急救转运" />
+          <img src="assets/transport.jpg" alt="非急救转运">
           <div class="caption">96120 / 967360 康养助行服务</div>
         </div>
         <div class="team-photo reveal delay-4">
-          <img src="assets/culture.jpg" alt="银龄文化活动" />
+          <img src="assets/culture.jpg" alt="银龄文化活动">
           <div class="caption">银龄学堂文化展演</div>
         </div>
       </div>
@@ -2239,9 +2340,9 @@
       <p class="section-label reveal">CASES</p>
       <h2 class="section-title reveal">标杆案例 <span>· 看见标准</span></h2>
 
-      <div class="case-card reveal" data-editable>
+      <div class="case-card reveal" data-editable="">
         <div class="case-media">
-          <img src="assets/bedroom.jpeg" alt="东湄康养中心" />
+          <img src="assets/bedroom.jpeg" alt="东湄康养中心">
         </div>
         <div class="case-content">
           <h3>标杆案例 ① · 众邦东湄康养中心</h3>
@@ -2260,9 +2361,9 @@
         </div>
       </div>
 
-      <div class="case-card reveal delay-1" data-editable>
+      <div class="case-card reveal delay-1" data-editable="">
         <div class="case-media">
-          <img src="assets/jidao.png" alt="积道山康养旅居小镇" />
+          <img src="assets/jidao.png" alt="积道山康养旅居小镇">
         </div>
         <div class="case-content">
           <h3>标杆案例 ② · 积道山康养旅居小镇</h3>
@@ -2289,7 +2390,7 @@
       <p class="section-label reveal">CULTURE</p>
       <h2 class="section-title reveal">企业文化 <span>· 敬正业善行</span></h2>
 
-      <div class="culture-hero reveal" data-editable>
+      <div class="culture-hero reveal" data-editable="">
         <div class="values-word">
           <span>敬</span>
           <span>正</span>
@@ -2300,7 +2401,7 @@
         <p class="section-subtitle" style="margin: 0 auto;">敬畏生命 · 守正立命 · 专业立身 · 至诚至善 · 众志成城</p>
       </div>
 
-      <div class="culture-grid" data-editable>
+      <div class="culture-grid" data-editable="">
         <div class="culture-card reveal">
           <h3>企业使命</h3>
           <p>用温度点亮人生每一程。从备老到享老，从养老到临终，人生的每一段都不该在暗里等待，而该被温柔照亮。</p>
@@ -2317,7 +2418,7 @@
 
       <p class="section-label reveal delay-3">FOUR PROMISES</p>
       <h3 class="reveal delay-3" style="font-size: 1.6rem; margin-bottom: 1.5rem;">四份承诺</h3>
-      <div class="commitments" data-editable>
+      <div class="commitments" data-editable="">
         <div class="commitment reveal">
           <h4>对长者 · 不负托付</h4>
           <p>您将一生中最值得、最应有尊严的阶段托付给我们，我们交还的是全生命周期的守护。</p>
@@ -2346,7 +2447,7 @@
 
       <p class="section-label reveal delay-1">POLICY ALIGNMENT</p>
       <h3 class="reveal delay-1" style="font-size: 1.6rem; margin-bottom: 1.5rem;">国家政策解读</h3>
-      <div class="policy-cards" data-editable>
+      <div class="policy-cards" data-editable="">
         <div class="policy-card reveal">
           <h4>“9073”养老格局</h4>
           <p>国家明确 90%居家、7%社区、3%机构。众邦七大生态正为此而建：居家养老覆盖“90”、社区嵌入式扎根“7”、医养机构托底“3”。</p>
@@ -2367,7 +2468,7 @@
 
       <p class="section-label reveal" style="margin-top: 4rem;">2026—2030 ROADMAP</p>
       <h3 class="reveal" style="font-size: 1.6rem; margin-bottom: 1.5rem;">五年战略规划</h3>
-      <div class="five-year" data-editable>
+      <div class="five-year" data-editable="">
         <div class="year-step reveal">
           <span class="year">2026</span>
           <div class="phase">市场化元年</div>
@@ -2395,7 +2496,7 @@
         </div>
       </div>
 
-      <div class="future-vision reveal" data-editable>
+      <div class="future-vision reveal" data-editable="">
         <h3>未来展望</h3>
         <p><strong>立足浙江 · 走出长三角 · 布局全国。</strong>从一家金华起家的养老服务公司，到为中国银龄人群提供全生命周期品质康养的行业标杆。众邦愿与每一位同行者，共同把灯点亮。</p>
       </div>
@@ -2409,7 +2510,7 @@
       <h2 class="section-title reveal">招商合作 <span>· 诚邀加入</span></h2>
       <p class="section-subtitle reveal delay-1">只招认同“敬畏生命”的人。不是租品牌，是输出一整套能跑起来的系统。</p>
 
-      <div class="partner-types" data-editable>
+      <div class="partner-types" data-editable="">
         <div class="partner-type reveal">
           <span class="badge">全国招商</span>
           <h3>城市 / 品牌加盟合伙人</h3>
@@ -2436,12 +2537,12 @@
         </div>
       </div>
 
-      <p class="section-label reveal delay-2">CHAIN ARCHITECTURE & EIGHT POWERS</p>
-      <h3 class="reveal delay-2" style="font-size: 1.6rem; margin-bottom: 1.5rem;">连锁化架构 & 八大赋能</h3>
-      <div class="layout-card reveal delay-2" style="margin-bottom: 1.5rem; text-align: center;" data-editable>
+      <p class="section-label reveal delay-2">CHAIN ARCHITECTURE &amp; EIGHT POWERS</p>
+      <h3 class="reveal delay-2" style="font-size: 1.6rem; margin-bottom: 1.5rem;">连锁化架构 &amp; 八大赋能</h3>
+      <div class="layout-card reveal delay-2" style="margin-bottom: 1.5rem; text-align: center;" data-editable="">
         <p><strong>总部（战略 + 管控 + 赋能）</strong> → <strong>区域中心（市级运营）</strong> → <strong>门店·社区站点（服务交付）</strong></p>
       </div>
-      <div class="eight-powers" data-editable>
+      <div class="eight-powers" data-editable="">
         <div class="power-item reveal">
           <span class="num">01</span>
           <h4>品牌赋能</h4>
@@ -2484,7 +2585,7 @@
         </div>
       </div>
 
-      <div class="direct-partner reveal" style="margin-top: 3rem;" data-editable>
+      <div class="direct-partner reveal" style="margin-top: 3rem;" data-editable="">
         <h3>直营合伙人 · 金华本地站点承包</h3>
         <div class="direct-grid">
           <div class="direct-item">
@@ -2496,7 +2597,7 @@
             <p>场地租金约 2 万/年；集团按营收 10% 提取管理费；合伙人自负盈亏。</p>
           </div>
           <div class="direct-item">
-            <h4>期限 & 评审</h4>
+            <h4>期限 &amp; 评审</h4>
             <p>2 年，考核合格可续签；公司 AI 智能体评估（技术 40 / 运营 30 / 价格 30）。</p>
           </div>
           <div class="direct-item">
@@ -2520,7 +2621,7 @@
       <p class="section-subtitle reveal delay-1">共筑银龄生态，让每一位长者都被善待、有尊严、有所乐。</p>
 
       <div class="contact-grid">
-        <div class="contact-info" data-editable>
+        <div class="contact-info" data-editable="">
           <div class="contact-item reveal">
             <div class="icon">📞</div>
             <div>
@@ -2532,7 +2633,7 @@
             <div class="icon">🤝</div>
             <div>
               <h4>招商合作（全国加盟）</h4>
-              <p>汪经理 181 5790 9506</p>
+              <p>汪总监 181 5790 9506</p>
             </div>
           </div>
           <div class="contact-item reveal delay-2">
@@ -2558,7 +2659,7 @@
           </div>
         </div>
         <div class="contact-visual reveal delay-2">
-          <img src="assets/center.jpg" alt="众邦东湄康养中心" />
+          <img src="assets/center.jpg" alt="众邦东湄康养中心">
         </div>
       </div>
     </div>
@@ -2567,17 +2668,17 @@
   <!-- 13. End -->
   <section id="end" class="section">
     <div class="parallax-bg">
-      <div class="glow glow-1"></div>
-      <div class="glow glow-2"></div>
+      <div class="glow glow-1" style="transform: translateY(1254px);"></div>
+      <div class="glow glow-2" style="transform: translateY(1386px);"></div>
     </div>
     <div class="container" style="position: relative; z-index: 1;">
       <div class="end-logo reveal-scale">
-        <img src="assets/logo.png" alt="众邦康养 Logo" />
+        <img src="assets/logo-main.png" alt="众邦康养 Logo">
       </div>
-      <h2 class="reveal" data-editable>智守万家 · 银龄守护</h2>
-      <p class="reveal delay-1" data-editable>打造智慧银龄全生态<br />感谢观看 · Thank You</p>
+      <h2 class="reveal" data-editable="">智守万家 · 银龄守护</h2>
+      <p class="reveal delay-1" data-editable="">打造智慧银龄全生态<br>感谢观看 · Thank You</p>
       <a href="#cover" class="back-top reveal delay-2">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>
         返回顶部
       </a>
     </div>
@@ -2727,9 +2828,72 @@
       });
     });
 
+    // Save functionality: persist edits to localStorage + download a snapshot
+    const saveBtn = document.getElementById('saveBtn');
+    const saveToast = document.getElementById('saveToast');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      saveToast.textContent = msg;
+      saveToast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => saveToast.classList.remove('show'), 2600);
+    }
+
+    function collectEdits() {
+      const edits = [];
+      document.querySelectorAll('[data-editable]').forEach(el => edits.push(el.innerHTML));
+      return edits;
+    }
+
+    function applyEdits(edits) {
+      const els = document.querySelectorAll('[data-editable]');
+      edits.forEach((html, i) => { if (els[i]) els[i].innerHTML = html; });
+    }
+
+    function savePage() {
+      // 1. Cache to localStorage so reloads keep edits
+      const fontMode = ['font-mode-sm', 'font-mode-lg', 'font-mode-xl']
+        .find(c => body.classList.contains(c)) || 'default';
+      const data = { edits: collectEdits(), fontMode, savedAt: new Date().toISOString() };
+      try { localStorage.setItem('zhongbang_page_state', JSON.stringify(data)); } catch (e) {}
+
+      // 2. Build a clean snapshot with edits baked in (editing artifacts stripped)
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelectorAll('[data-editable]').forEach(el => el.removeAttribute('contenteditable'));
+      if (clone.body) clone.body.classList.remove('editing');
+      const htmlDoc = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const ts = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = '众邦康养企业介绍_已保存_' + ts + '.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      showToast('已保存 ✓ 已下载快照并本地缓存');
+    }
+
+    saveBtn.addEventListener('click', savePage);
+
+    // Auto-restore saved edits on load
+    (function restoreState() {
+      try {
+        const raw = localStorage.getItem('zhongbang_page_state');
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data.fontMode && data.fontMode !== 'default') body.classList.add(data.fontMode);
+        if (data.edits) applyEdits(data.edits);
+      } catch (e) {}
+    })();
+
     // Prevent edits on toolbar/nav
     document.querySelector('.toolbar').addEventListener('click', (e) => e.stopPropagation());
     document.querySelector('.nav-dots').addEventListener('click', (e) => e.stopPropagation());
   </script>
-</body>
-</html>
+
+
+</body></html>
