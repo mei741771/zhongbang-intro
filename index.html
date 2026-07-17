@@ -213,7 +213,7 @@ section .container{
 .toc-list{
   list-style:none;
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  grid-template-columns:repeat(3,1fr);
   gap:18px;
   margin-top:30px;
 }
@@ -421,6 +421,130 @@ section .container{
   background:radial-gradient(circle,rgba(245,158,11,.3),transparent 70%);
   filter:blur(40px);
 }
+
+/* 区位布局 4×2 大类卡片 */
+.loc-org-stats{
+  display:flex;flex-wrap:wrap;gap:14px;justify-content:center;
+  margin:30px 0 40px;padding:24px 28px;
+  background:linear-gradient(135deg,rgba(245,158,11,.08) 0%,rgba(251,113,133,.04) 100%);
+  border:1px solid var(--line);
+  border-radius:20px;
+}
+.loc-org-stat{
+  display:flex;flex-direction:column;align-items:center;
+  padding:8px 20px;
+  border-right:1px solid var(--line-2);
+  flex:0 0 auto;
+}
+.loc-org-stat:last-child{border-right:none}
+.loc-org-stat .n{
+  font-size:calc(28px * var(--title-scale));
+  font-weight:800;line-height:1;letter-spacing:-1px;
+  background:linear-gradient(135deg,var(--gold),var(--coral));
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  font-feature-settings:"tnum";
+}
+.loc-org-stat .l{
+  font-size:calc(12px * var(--caption-scale));
+  color:var(--beige);letter-spacing:2px;margin-top:6px;
+}
+
+.loc-grid8{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+}
+.loc-card{
+  padding:22px 24px;
+  background:linear-gradient(135deg,rgba(245,158,11,.06) 0%,rgba(251,113,133,.03) 100%);
+  border:1px solid var(--line);
+  border-radius:18px;
+  position:relative;overflow:hidden;
+  transition:all .4s;
+  display:flex;flex-direction:column;
+  min-height:200px;
+}
+.loc-card:hover{transform:translateY(-4px);border-color:var(--orange);box-shadow:0 20px 50px -10px rgba(245,158,11,.3)}
+.loc-card::after{
+  content:"";position:absolute;right:-50px;top:-50px;
+  width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle,rgba(245,158,11,.12),transparent 70%);
+  filter:blur(30px);pointer-events:none;
+}
+.loc-card .hd{
+  display:flex;align-items:baseline;gap:8px;
+  margin-bottom:6px;position:relative;
+}
+.loc-card .hd .num{
+  font-size:calc(26px * var(--title-scale));
+  font-weight:800;line-height:1;
+  background:linear-gradient(135deg,var(--gold),var(--coral));
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  font-feature-settings:"tnum";
+}
+.loc-card .hd .unit{
+  font-size:calc(11px * var(--caption-scale));
+  color:var(--orange);letter-spacing:2px;
+}
+.loc-card .ttl{
+  font-size:calc(17px * var(--subtitle-scale));
+  color:var(--cream);font-weight:600;letter-spacing:1px;
+  margin-bottom:10px;position:relative;
+}
+.loc-card .dsc{
+  font-size:calc(12px * var(--caption-scale));
+  color:var(--beige);opacity:.75;letter-spacing:.5px;line-height:1.5;
+  margin-bottom:12px;position:relative;
+}
+.loc-card ul{
+  list-style:none;display:grid;gap:5px;position:relative;
+  max-height:240px;overflow-y:auto;
+  padding-right:6px;
+  scrollbar-width:thin;scrollbar-color:var(--orange) transparent;
+}
+.loc-card ul::-webkit-scrollbar{width:4px}
+.loc-card ul::-webkit-scrollbar-thumb{background:var(--orange);border-radius:2px}
+.loc-card li{
+  font-size:calc(11.5px * var(--body-scale));
+  color:var(--beige);line-height:1.55;
+  padding-left:14px;position:relative;
+  letter-spacing:.2px;
+}
+.loc-card li::before{
+  content:"·";position:absolute;left:4px;top:0;
+  color:var(--orange);font-weight:700;
+}
+/* 25 家长列表面板特殊优化 */
+.loc-card.list-25 ul{
+  columns:1;column-gap:0;
+}
+.loc-card.list-7 ul,
+.loc-card.list-3 ul,
+.loc-card.list-2 ul,
+.loc-card.list-1 ul{columns:1}
+/* 积道山 highlight 卡片 */
+.loc-card.feature{
+  background:linear-gradient(135deg,rgba(234,88,12,.18) 0%,rgba(251,113,133,.10) 100%);
+  border:1px solid var(--orange);
+  grid-column:span 1;
+}
+.loc-card.feature::before{
+  content:"";position:absolute;top:-60px;right:-60px;
+  width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(245,158,11,.35),transparent 70%);
+  filter:blur(40px);
+}
+.loc-card.feature .ttl{color:var(--gold)}
+.loc-card.feature .feat-line{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:6px 0;border-bottom:1px dashed var(--line-2);
+  font-size:calc(12px * var(--body-scale));
+}
+.loc-card.feature .feat-line:last-child{border-bottom:none}
+.loc-card.feature .feat-line .k{color:var(--orange);letter-spacing:1px}
+.loc-card.feature .feat-line .v{color:var(--cream);font-weight:600}
 
 /* ===== 6. 核心业务 ===== */
 .business{background:linear-gradient(180deg,var(--bg-2) 0%,var(--bg-deep) 100%);flex-direction:column;padding-top:140px;padding-bottom:140px}
@@ -1025,7 +1149,8 @@ body.edit-mode .img-edit-overlay{opacity:1 !important}
   .contact-grid{grid-template-columns:1fr}
   .biz-pillar{grid-template-columns:80px 1fr;padding:24px 22px;gap:20px}
   .biz-pillar .char{font-size:calc(54px * var(--title-scale))}
-  .toc-list{grid-template-columns:1fr}
+  .toc-list{grid-template-columns:repeat(2,1fr)}
+  .loc-grid8{grid-template-columns:repeat(2,1fr)}
   .stats-grid{grid-template-columns:repeat(2,1fr)}
   .overview-intro{position:static}
   .ctrl-panel{top:8px;right:8px;padding:6px;min-width:120px;font-size:11px}
@@ -1043,6 +1168,10 @@ body.edit-mode .img-edit-overlay{opacity:1 !important}
   .contact-card{padding:40px 24px}
   .ctrl-panel{font-size:10px;min-width:110px}
   .ctrl-panel .ctrl-group button{font-size:10px;padding:5px 2px}
+  .loc-grid8{grid-template-columns:1fr}
+  .loc-org-stats{flex-direction:column;align-items:stretch}
+  .loc-org-stat{border-right:none;border-bottom:1px solid var(--line-2);padding:12px 0;flex-direction:row;justify-content:space-between}
+  .loc-org-stat:last-child{border-bottom:none}
 }
 </style>
 </head>
@@ -1098,7 +1227,6 @@ body.edit-mode .img-edit-overlay{opacity:1 !important}
       <li class="reveal" data-r data-d="4" onclick="scrollTo(0,document.getElementById('s-culture').offsetTop)"><span class="num">07</span><span class="label" contenteditable="true">企业文化</span><span class="desc" contenteditable="true">使命 · 愿景 · 价值观</span></li>
       <li class="reveal" data-r data-d="4" onclick="scrollTo(0,document.getElementById('s-strategy').offsetTop)"><span class="num">08</span><span class="label" contenteditable="true">战略规划</span><span class="desc" contenteditable="true">国家政策 · 五年战略 2026-2030</span></li>
       <li class="reveal" data-r data-d="5" onclick="scrollTo(0,document.getElementById('s-partnership').offsetTop)"><span class="num">09</span><span class="label" contenteditable="true">招商合作</span><span class="desc" contenteditable="true">两类合伙人 · 八大赋能</span></li>
-      <li class="reveal" data-r data-d="5" onclick="scrollTo(0,document.getElementById('s-contact').offsetTop)"><span class="num">10</span><span class="label" contenteditable="true">联系方式</span><span class="desc" contenteditable="true">携手众邦 · 共筑银龄生态</span></li>
     </ol>
   </div>
   <div class="section-divider"></div>
@@ -1180,42 +1308,161 @@ body.edit-mode .img-edit-overlay{opacity:1 !important}
     <div class="eyebrow reveal" data-r>NETWORK</div>
     <h2 class="section-title reveal" data-r data-d="1" contenteditable="true">区位与布局</h2>
     <p class="section-subtitle reveal" data-r data-d="2" contenteditable="true">立足浙江 · 走出长三角 · 布局全国</p>
-    <div class="location-grid">
-      <div class="location-categories">
-        <div class="loc-cat reveal-l" data-r data-d="1">
-          <h4 contenteditable="true">医疗底座 · 1 家二级康复医院</h4>
-          <ul>
-            <li contenteditable="true">金华众康康复医院(2013 创立,金华首家二级专科康复医院)</li>
-            <li contenteditable="true">金东悦年怡养护理院</li>
-            <li contenteditable="true">婺城区众邦老年保健怡养院</li>
-            <li contenteditable="true">武义悦年护理院(王宅院区、新宅院区)</li>
-          </ul>
+    <p class="section-body reveal" data-r data-d="3" style="max-width:780px;margin:0 auto 30px;text-align:center" contenteditable="true">众邦康养集团现有 7 大类共 <strong>41 家</strong> 机构站点(居家养老 25 家 + 养老机构 7 家 + 医疗机构 2 家 + 活动中心 1 家 + 老年大学 3 校区 + 医院陪护 2 家 + 智慧养老 1 家),覆盖金华市婺城区、金华经济技术开发区、金东区、武义县、东阳市,织成机构—社区—居家三级联动服务网络。</p>
+
+    <div class="loc-org-stats reveal-s" data-r>
+      <div class="loc-org-stat"><div class="n" contenteditable="true">25</div><div class="l" contenteditable="true">居家养老</div></div>
+      <div class="loc-org-stat"><div class="n" contenteditable="true">7</div><div class="l" contenteditable="true">养老机构</div></div>
+      <div class="loc-org-stat"><div class="n" contenteditable="true">2</div><div class="l" contenteditable="true">医疗机构</div></div>
+      <div class="loc-org-stat"><div class="n" contenteditable="true">3</div><div class="l" contenteditable="true">老年大学</div></div>
+      <div class="loc-org-stat"><div class="n" contenteditable="true">2</div><div class="l" contenteditable="true">医院陪护</div></div>
+      <div class="loc-org-stat"><div class="n" contenteditable="true">1</div><div class="l" contenteditable="true">活动中心</div></div>
+      <div class="loc-org-stat"><div class="n" contenteditable="true">1</div><div class="l" contenteditable="true">智慧养老</div></div>
+    </div>
+
+    <div class="loc-grid8">
+
+      <!-- 01 居家养老 25 家 -->
+      <div class="loc-card list-25 reveal-s" data-r data-d="1">
+        <div class="hd">
+          <div class="num" contenteditable="true">25</div>
+          <div class="unit" contenteditable="true">家 · HOME CARE</div>
         </div>
-        <div class="loc-cat reveal-l" data-r data-d="2">
-          <h4 contenteditable="true">7 家养老机构</h4>
-          <ul>
-            <li contenteditable="true">金东区多湖敬老院(金华首个公建民营)</li>
-            <li contenteditable="true">东阳市众邦千祥养老服务中心</li>
-            <li contenteditable="true">罗埠敬老院 / 源东乡敬老院</li>
-            <li contenteditable="true">金开苏孟康养中心(首家院院联动)</li>
-            <li contenteditable="true">综合型老年服务中心</li>
-          </ul>
-        </div>
-        <div class="loc-cat reveal-l" data-r data-d="3">
-          <h4 contenteditable="true">25 家居家养老服务中心</h4>
-          <ul>
-            <li contenteditable="true">17 家省级标准街道示范型站点</li>
-            <li contenteditable="true">15 分钟养老服务圈覆盖</li>
-            <li contenteditable="true">助餐 · 助洁 · 助浴 · 助行 · 助医 · 助急</li>
-            <li contenteditable="true">城东街道、东湄未来社区等核心站点</li>
-          </ul>
-        </div>
+        <div class="ttl" contenteditable="true">居家养老服务中心</div>
+        <div class="dsc" contenteditable="true">15 分钟养老服务圈 · 六助一体化</div>
+        <ul>
+          <li contenteditable="true">金华市婺城区城东街道居家养老服务中心</li>
+          <li contenteditable="true">金华市婺城区城中街道居家养老服务中心</li>
+          <li contenteditable="true">金华市婺城区琅琊镇居家养老服务中心</li>
+          <li contenteditable="true">金华市婺城区竹马乡居家养老服务中心</li>
+          <li contenteditable="true">金华市婺城区乾西乡居家养老服务中心</li>
+          <li contenteditable="true">金华市婺城区长山乡居家养老服务中心</li>
+          <li contenteditable="true">金华市婺城区安地镇居家养老服务中心</li>
+          <li contenteditable="true">金华市婺城区塔石乡居家养老服务中心</li>
+          <li contenteditable="true">金华市婺城区蒋堂镇居家养老服务中心</li>
+          <li contenteditable="true">金华经济技术开发区江南街道居家养老服务中心</li>
+          <li contenteditable="true">金华经济技术开发区三江街道居家养老服务中心</li>
+          <li contenteditable="true">金华经济技术开发区西关街道居家养老服务中心</li>
+          <li contenteditable="true">金华经济技术开发区苏孟乡居家养老服务中心</li>
+          <li contenteditable="true">金华经济技术开发区罗埠镇居家养老服务中心</li>
+          <li contenteditable="true">金华经济技术开发区洋埠镇居家养老服务中心</li>
+          <li contenteditable="true">金华经济技术开发区西关街道芝社区卫生社区居家养老服务中心</li>
+          <li contenteditable="true">金华市金东区多湖街道居家养老服务中心</li>
+          <li contenteditable="true">金华市金东区东孝街道居家养老服务中心</li>
+          <li contenteditable="true">金华市金东区东湄未来居家养老服务中心</li>
+          <li contenteditable="true">金华市金东区大项家居家养老服务中心</li>
+          <li contenteditable="true">金华市武义县泉溪镇居家养老服务中心</li>
+          <li contenteditable="true">金华市武义县新宅镇居家养老服务中心</li>
+          <li contenteditable="true">金华市武义县俞源乡山道居家养老服务中心</li>
+          <li contenteditable="true">金华市东阳市南马镇居家养老服务中心</li>
+          <li contenteditable="true">金华市东阳市千祥镇居家养老服务中心</li>
+        </ul>
       </div>
-      <div class="loc-highlight reveal-r" data-r data-d="2">
-        <h3 contenteditable="true">一体化综合康养<br>积道山康养小镇</h3>
-        <p contenteditable="true">浙中首个山水康养休闲度假小镇,240 余亩山水之间,基础养老迈向品质享老。<br><br>以<strong>"养·游·居"</strong>为核心模式,集养老养生、文化体验、田园度假、旅游集散等全龄旅居康养小镇,2 小时通达长三角核心圈。</p>
-        <p contenteditable="true" style="margin-top:14px"><strong style="color:var(--gold)">总投资</strong>约 7000 万元(战略会议口径) / 27 亿元(品宣口径)<br><strong style="color:var(--gold)">一期建面</strong>5 万㎡<br><strong style="color:var(--gold)">设计床位</strong>508—806 张<br><strong style="color:var(--gold)">模式</strong>按国内五星级养老机构标准</p>
+
+      <!-- 02 养老机构 7 家 -->
+      <div class="loc-card list-7 reveal-s" data-r data-d="1">
+        <div class="hd">
+          <div class="num" contenteditable="true">7</div>
+          <div class="unit" contenteditable="true">家 · INSTITUTION</div>
+        </div>
+        <div class="ttl" contenteditable="true">养老机构</div>
+        <div class="dsc" contenteditable="true">公建民营 + 民建民营 + 国企合资</div>
+        <ul>
+          <li contenteditable="true">金华众邦东湄康养中心</li>
+          <li contenteditable="true">金华金开养老苏孟卫生院</li>
+          <li contenteditable="true">金华市金东区多湖街道敬老院</li>
+          <li contenteditable="true">金华经济技术开发区罗埠敬老院</li>
+          <li contenteditable="true">金华经济技术开发区汤溪敬老院</li>
+          <li contenteditable="true">金华市武义县王宅中心敬老院</li>
+          <li contenteditable="true">金华市武义县新宅中心敬老院</li>
+        </ul>
       </div>
+
+      <!-- 03 医疗机构 2 家 -->
+      <div class="loc-card list-2 reveal-s" data-r data-d="2">
+        <div class="hd">
+          <div class="num" contenteditable="true">2</div>
+          <div class="unit" contenteditable="true">家 · MEDICAL</div>
+        </div>
+        <div class="ttl" contenteditable="true">医疗机构</div>
+        <div class="dsc" contenteditable="true">二级专科康复医院 + 护理院</div>
+        <ul>
+          <li contenteditable="true">金华众康康复医院(金华首家二级专科康复医院)</li>
+          <li contenteditable="true">金华金东悦年护理院</li>
+        </ul>
+      </div>
+
+      <!-- 04 活动中心 1 家 -->
+      <div class="loc-card list-1 reveal-s" data-r data-d="2">
+        <div class="hd">
+          <div class="num" contenteditable="true">1</div>
+          <div class="unit" contenteditable="true">家 · ACTIVITY</div>
+        </div>
+        <div class="ttl" contenteditable="true">活动中心</div>
+        <div class="dsc" contenteditable="true">综合性老年活动中心</div>
+        <ul>
+          <li contenteditable="true">金华老年活动中心(集学习、活动、社交、服务于一体)</li>
+        </ul>
+      </div>
+
+      <!-- 05 老年大学 3 校区 -->
+      <div class="loc-card list-3 reveal-s" data-r data-d="3">
+        <div class="hd">
+          <div class="num" contenteditable="true">3</div>
+          <div class="unit" contenteditable="true">校区 · UNIVERSITY</div>
+        </div>
+        <div class="ttl" contenteditable="true">乐悠年老年大学</div>
+        <div class="dsc" contenteditable="true">金华首家民办老年大学 · 教·学·研·游</div>
+        <ul>
+          <li contenteditable="true">乐悠年东湄校区</li>
+          <li contenteditable="true">乐悠年初阳校区</li>
+          <li contenteditable="true">乐悠年长城校区(筹)</li>
+        </ul>
+      </div>
+
+      <!-- 06 医院陪护 2 家 -->
+      <div class="loc-card list-2 reveal-s" data-r data-d="3">
+        <div class="hd">
+          <div class="num" contenteditable="true">2</div>
+          <div class="unit" contentedizable="true">家 · HOSPITAL CARE</div>
+        </div>
+        <div class="ttl" contenteditable="true">医院陪护</div>
+        <div class="dsc" contenteditable="true">专业陪护 · 院前-院中-院后</div>
+        <ul>
+          <li contenteditable="true">义乌市復元医院</li>
+          <li contenteditable="true">金华众康康复医院</li>
+        </ul>
+      </div>
+
+      <!-- 07 智慧养老 1 家 -->
+      <div class="loc-card list-1 reveal-s" data-r data-d="4">
+        <div class="hd">
+          <div class="num" contenteditable="true">1</div>
+          <div class="unit" contenteditable="true">平台 · SMART</div>
+        </div>
+        <div class="ttl" contenteditable="true">智慧养老</div>
+        <div class="dsc" contenteditable="true">线上便民服务平台 · 数字化闭环</div>
+        <ul>
+          <li contenteditable="true">967360 综合为老服务平台运营中心</li>
+        </ul>
+      </div>
+
+      <!-- 08 积道山康养小镇 highlight -->
+      <div class="loc-card feature reveal-s" data-r data-d="4">
+        <div class="hd">
+          <div class="num" contenteditable="true">★</div>
+          <div class="unit" contenteditable="true">FLAGSHIP · 旗舰</div>
+        </div>
+        <div class="ttl" contenteditable="true">积道山康养小镇</div>
+        <div class="dsc" contenteditable="true">一体化综合康养 · 旅居度假</div>
+        <div class="feat-line"><span class="k" contenteditable="true">总规</span><span class="v" contenteditable="true">240+ 亩</span></div>
+        <div class="feat-line"><span class="k" contenteditable="true">建面</span><span class="v" contenteditable="true">5 万㎡</span></div>
+        <div class="feat-line"><span class="k" contenteditable="true">床位</span><span class="v" contenteditable="true">508—806 张</span></div>
+        <div class="feat-line"><span class="k" contenteditable="true">模式</span><span class="v" contenteditable="true">养·游·居</span></div>
+        <div class="feat-line"><span class="k" contenteditable="true">辐射</span><span class="v" contenteditable="true">2h 长三角</span></div>
+        <div class="feat-line"><span class="k" contenteditable="true">标准</span><span class="v" contenteditable="true">国内五星</span></div>
+      </div>
+
     </div>
   </div>
   <div class="section-divider"></div>
@@ -1682,14 +1929,6 @@ body.edit-mode .img-edit-overlay{opacity:1 !important}
         <div class="contact-item">
           <div class="label" contenteditable="true">公司总机 · HOTLINE</div>
           <div class="value" contenteditable="true">139 5796 3315</div>
-        </div>
-        <div class="contact-item">
-          <div class="label" contenteditable="true">招商联系 · PARTNERSHIP</div>
-          <div class="value" contenteditable="true">汪经理 181 5790 9506</div>
-        </div>
-        <div class="contact-item">
-          <div class="label" contenteditable="true">直营合伙 · DIRECT</div>
-          <div class="value" contenteditable="true">廖经理 185 7679 6540</div>
         </div>
         <div class="contact-item">
           <div class="label" contenteditable="true">公司名称 · COMPANY</div>
